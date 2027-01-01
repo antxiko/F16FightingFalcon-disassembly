@@ -248,7 +248,7 @@ C 0x8261 derribado: el motor, al maximo
 L 0x8267 volumen_del_motor
 C 0x8267 la voz C
 L 0x826C borra_la_ram pone a cero 12 KB de RAM, desde C000h
-C 0x826C el mapa, 72 por 78
+C 0x826C el principio de la RAM
 C 0x826F 12 KB
 C 0x8272 a cero
 L 0x8274 borra_la_ram_2
@@ -613,7 +613,7 @@ L 0x8770 sube_los_sprites sube los sprites a la VRAM
 C 0x8770 la mira: linea
 C 0x8779 copia a la VRAM sin que moleste la interrupcion
 L 0x877C llena_de_ret llena C000h de RET: las llamadas a C000h, C004h, C008h... no hacen nada
-C 0x877C el mapa, 72 por 78
+C 0x877C el principio de la RAM
 C 0x877F 0 veces
 L 0x8781 llena_de_ret_2
 C 0x8781 un RET

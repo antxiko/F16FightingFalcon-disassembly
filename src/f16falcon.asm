@@ -340,7 +340,7 @@ volumen_del_motor:
 	ld a,00ah		;8267   ; la voz C
 	jp 00093h		;8269   ; BIOS WRTPSG - Writes data to PSG-register
 borra_la_ram:		; pone a cero 12 KB de RAM, desde C000h
-	ld hl,0c000h		;826c   ; el mapa, 72 por 78
+	ld hl,0c000h		;826c   ; el principio de la RAM
 	ld bc,03000h		;826f   ; 12 KB
 	ld a,000h		;8272   ; a cero
 borra_la_ram_2:
@@ -981,7 +981,7 @@ sube_los_sprites:		; sube los sprites a la VRAM
 	ld bc,00060h		;8776
 	jp copia_a_la_vram		;8779   ; copia a la VRAM sin que moleste la interrupcion
 llena_de_ret:		; llena C000h de RET: las llamadas a C000h, C004h, C008h... no hacen nada
-	ld hl,0c000h		;877c   ; el mapa, 72 por 78
+	ld hl,0c000h		;877c   ; el principio de la RAM
 	ld b,000h		;877f   ; 0 veces
 llena_de_ret_2:
 	ld a,0c9h		;8781   ; un RET
