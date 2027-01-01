@@ -1,0 +1,6 @@
+# Puntos de entrada que el trazado NO puede deducir solo.
+0x8010   # INIT
+0x84EA   # interrupcion (gancho en FD9F: JP 84EA)
+0x818A   # no la llama nadie
+0x827D   # no la llama nadie
+0xB15F   # no la llama nadie

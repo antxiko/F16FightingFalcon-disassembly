@@ -1,0 +1,3564 @@
+# Notas de F16 Fighting Falcon. L nombre, C comentario, B cabecera, D datos, F anchura
+D 0x8000 0x8010 cabecera "AB" y la direccion de INIT, 8010h
+D 0x8788 0x8789 letra_de_los_segundos La S de segundos, en el juego de caracteres del panel
+D 0x9378 0x9381 marco_del_panel Los caracteres 2Ch y 1Dh, alternados; solo se usa el segundo byte
+D 0x9381 0x938A fila_del_panel Nueve caracteres: 1Ch y 2Ch alternados
+D 0x938A 0x938B tornillo El tornillo de las esquinas, caracter 2Bh
+D 0x938B 0x938F letras_del_blanco R, I, A y S: distancia, rumbo, altitud y velocidad del blanco
+D 0x938F 0x9392 punto_de_la_esfera Tres bytes: una cruz minima, el enemigo en la esfera
+D 0x9392 0x9396 misil_izquierda Cuatro lineas de la mitad izquierda del misil
+D 0x9396 0x939A misil_derecha Y cuatro de la derecha
+D 0x939A 0x939E sin_uso_1 Cuatro bytes que no lee nadie
+D 0xB23C 0xB241 sonido_tono_grueso Un byte por paso: el registro alto del tono
+D 0xB241 0xB246 sonido_tono_fino Un byte por paso: el registro bajo del tono
+D 0xB246 0xB24B sonido_espera Un byte por paso: cuanto dura
+D 0xB24B 0xB250 sonido_compas Un byte por efecto: cuantos compases por paso
+D 0xB250 0xB255 sonido_volumen Un byte por efecto: el volumen, o la envolvente
+D 0xB255 0xB25A sonido_primer_paso Un byte por efecto: por que paso empieza
+D 0xB25A 0xB25F sonido_tono_c Un byte por efecto: el tono grueso de la voz C; FFh, no se toca
+D 0xB25F 0xB264 sonido_envolvente Un byte por efecto: el periodo de la envolvente
+D 0xB264 0xB269 sonido_forma Un byte por efecto: la forma de la envolvente
+D 0xB269 0xB272 dedicatoria I, un corazon y AK: sale con CTRL, SHIFT y los dos puntos
+D 0xB272 0xB27B sin_uso_2 Nueve espacios que no lee nadie
+D 0xB27B 0xB284 texto_manual MANUAL
+D 0xB284 0xB28D texto_semiauto SEMI-AUTO
+D 0xB28D 0xB296 texto_autopilot AUTOPILOT
+D 0xB296 0xB29F texto_ready READY
+D 0xB29F 0xB2A8 texto_change CHANGE
+D 0xB2A8 0xB2B1 texto_canon El canon de 20 milimetros: 20 MM GUN
+D 0xB2B1 0xB2BA texto_missiles MISSILES
+D 0xB2BA 0xB2C3 texto_look_down LOOK-DOWN
+D 0xB2C3 0xB2CC texto_look_up LOOK-UP
+D 0xB2CC 0xB2D5 texto_radar RADAR
+D 0xB2D5 0xB2DE texto_sc SC: y seis espacios, la puntuacion
+D 0xB2DE 0xB3CE letras_del_panel Treinta caracteres de ocho bytes: el espacio, de la A a la Z, el guion y dos mas
+D 0xB3CE 0xB41E cifras_del_panel Diez cifras de ocho bytes
+D 0xB41E 0xB44E signos_del_panel Seis caracteres: flechas, el tornillo y la trama
+D 0xB44E 0xB45E letras_arm Dos caracteres: ARM, en pequeno
+D 0xB45E 0xB593 escala_de_altitud Ciento tres numeros de tres cifras, de mayor a menor
+D 0xB593 0xB613 escala_de_velocidad Treinta y dos numeros de cuatro cifras
+D 0xB613 0xB691 escala_del_rumbo Cuarenta y dos numeros de tres cifras, de 340 a 20
+D 0xB691 0xB699 puntos_de_un_byte 80h, 40h, 20h... el punto de cada columna
+D 0xB699 0xB759 enemigo_pequeno_1 Tres posturas, de 8 por 8 en cuatro tamanos
+D 0xB759 0xB798 tabla_del_seno Sesenta y tres bytes: un cuarto de vuelta
+D 0xB798 0xB799 final_del_seno 255, el valor mas alto
+D 0xB799 0xB7A2 acelera_con_el_mando Nueve bytes: lo que cambia la velocidad segun la direccion del mando 2; con el bit 7, frena
+D 0xB7A2 0xB7C2 mira_del_canon_1 Cuatro caracteres, la parte de arriba del punto de mira del canon
+D 0xB7C2 0xB7DA mira_del_canon_2 Lado izquierdo
+D 0xB7DA 0xB7E2 mira_del_canon_3 Lado derecho
+D 0xB7E2 0xB7FA mira_del_canon_4 Lado izquierdo, mas abajo
+D 0xB7FA 0xB802 mira_del_canon_5 Lado derecho, mas abajo
+D 0xB802 0xB822 mira_del_canon_6 Cuatro caracteres, la parte de abajo
+D 0xB822 0xB843 cuantas_veces_cada_angulo El arcotangente comprimido: cuantas entradas seguidas vale 0, 1, 2...
+D 0xB843 0xB863 esfera_1 La esfera del radar, primera fila
+D 0xB863 0xB883 esfera_2 Segunda fila
+D 0xB883 0xB8A3 esfera_3 Tercera fila
+D 0xB8A3 0xB8C3 esfera_4 Cuarta fila
+D 0xB8C3 0xB8E3 sprite_de_la_mira Un circulo de 16 por 16
+D 0xB8E3 0xB90E firma NEXA CORPORATION / F16 SIMULATOR / BY LES WATTS: no lo lee nadie
+D 0xB90E 0xB929 texto_game_over GAME OVER, YOU SCORED y POINTS
+D 0xB929 0xB9E9 enemigo_pequeno_2 Otras tres posturas
+D 0xB9E9 0xBA09 sprite_del_punto Una cruz de tres puntos: el enemigo lejano
+D 0xBA09 0xBA1D altitud_maxima Por nivel, hasta donde suben los enemigos
+D 0xBA1D 0xBA31 velocidad_maxima Por nivel, a cuanto vuelan
+D 0xBA31 0xBA3B misiles_por_nivel Diez bytes
+D 0xBA3B 0xBA45 aviones_por_nivel Diez bytes: cuantos hay que derribar
+D 0xBA45 0xBA4B texto_level LEVEL
+D 0xBA4B 0xBA63 piloto_arriba Tres caracteres
+D 0xBA63 0xBA7B piloto_abajo Otros tres
+D 0xBA7B 0xBA9B sprite_de_los_destellos Puntos sueltos sobre el enemigo que viene de frente
+D 0xBA9B 0xBABB sprite_de_la_explosion Un sprite de 16 por 16
+D 0xBABB 0xBAC7 letras_de_los_pilotos WRN, EJT, ECM y FUL
+D 0xBAC7 0xBBC7 enemigo_grande_1 Dos posturas de 32 por 32
+D 0xBBC7 0xBCC7 enemigo_grande_2 Otras dos
+D 0xBCC7 0xBDC7 enemigo_grande_3 Otras dos
+D 0xBDC7 0xBDCF avion_de_perfil_cola Un caracter
+D 0xBDCF 0xBE07 avion_de_perfil_centro Siete caracteres
+D 0xBE07 0xBE47 avion_de_perfil_abajo Ocho caracteres
+D 0xBE47 0xBE6F lo_que_se_recibe Veinte direcciones: donde va cada byte que llega
+D 0xBE6F 0xBE97 lo_que_se_envia Veinte direcciones: de donde sale cada byte
+D 0xBE97 0xBED7 logotipo_de_nexa_1 Ocho caracteres
+D 0xBED7 0xBF1F logotipo_de_nexa_2 Nueve caracteres
+D 0xBF1F 0xBF3E texto_titulo ASCII PRESENTS, F16, FIGHTING y FALCON
+D 0xBF3E 0xBF5C texto_copyright COPYRIGHT 1984 y NEXA CORPORATION
+D 0xBF5C 0xBF64 signo_de_copyright Un caracter
+D 0xBF64 0xBFAC texto_pulsa PRESS F1 OR F2... y ARE YOU PLAYER 1 OR PLAYER 2
+D 0xBFAC 0xBFE4 texto_by_les_watts Siete caracteres en pequeno: by LES WATTS
+D 0xBFE4 0xC000 relleno Ceros
+B 0x8010 ===== EL ARRANQUE =====
+L 0x8010 inicio empieza otra vez desde la portada
+C 0x801C pone a cero 12 KB de RAM, desde C000h
+C 0x801F llena C000h de RET: las llamadas a C000h, C004h, C008h... no hacen nada
+C 0x8023 el gancho de la interrupcion: JP 84EAh
+C 0x802A un JP
+C 0x8030 las tres tablas de nombres, correlativas
+L 0x8033 numera_los_caracteres
+C 0x8038 ¿es cero?
+C 0x803D hasta 1B00h
+C 0x8042 dibuja la portada y espera F1 o F2
+C 0x8045 prepara el PSG y otra vez el gancho
+C 0x8048 monta el seno y el coseno de una vuelta entera
+C 0x804B monta la tabla del arcotangente
+C 0x804E sprites de 16 por 16 y dibujos ampliados
+C 0x8051 el color de la tinta
+C 0x8056 y el del fondo y el borde, gris
+C 0x8066 los dibujos pequenos de los enemigos, ya ampliados
+C 0x8069 la ficha del primer enemigo
+C 0x806D el enemigo elegido como blanco
+C 0x8071 el enemigo que ha lanzado el misil
+C 0x8075 el sprite 6
+C 0x8079 sus dibujos, byte bajo
+C 0x807C sus dibujos, byte alto
+C 0x807F la ficha del segundo enemigo
+C 0x8083 el sprite 7
+C 0x8087 sus dibujos, byte bajo
+C 0x808A sus dibujos, byte alto
+C 0x808D la ficha del tercer enemigo
+C 0x8091 el sprite 8
+C 0x8095 sus dibujos, byte bajo
+C 0x8098 sus dibujos, byte alto
+C 0x809B el mando, en su punto medio
+C 0x809D cuanto gira el mando, al primer toque
+C 0x80A0 empieza en 12
+C 0x80A2 cuanto gira el mando, si se mantiene
+C 0x80A5 el saludo que dice que hay alguien
+C 0x80A7 el saludo que se envia al otro MSX: B6h
+C 0x80AA la pila, para volver a empezar
+C 0x80B1 sin uso: solo se escribe aqui
+C 0x80B4 prepara el nivel y empieza
+B 0x80B7 ===== LA VUELTA DEL JUEGO =====
+L 0x80B7 vuelta_del_juego una vuelta mas
+C 0x80B7 la cuenta de vueltas
+C 0x80BA la cuenta de vueltas
+C 0x80BB mira si se dispara, y con que arma
+C 0x80BE lee el mando y los cursores y mueve el avion
+C 0x80C1 persigue al blanco, si esta puesto
+C 0x80C4 mueve el avion del jugador
+C 0x80C7 escribe los numeros de la velocidad
+C 0x80CA escribe los numeros de la altitud
+C 0x80CD escribe los numeros del rumbo
+C 0x80D0 dibuja la escala del rumbo
+C 0x80D3 dibuja la escala de la altitud y las marcas fijas
+C 0x80D6 dibuja la escala de la velocidad
+C 0x80D9 escribe ARM y lo que queda del arma elegida
+C 0x80DC dibuja la mira del arma elegida
+C 0x80DF dibuja el horizonte y las rayas del suelo
+C 0x80E2 un RET: hueco que quedo sin usar
+C 0x80E5 escribe los puntos en el panel
+C 0x80E8 mueve a los enemigos y calcula donde se ven
+C 0x80EB mira si se dispara, y con que arma
+C 0x80EE pone los destellos del canon sobre los enemigos
+C 0x80F1 recibe veinte bytes del otro MSX
+C 0x80F4 pone a cada enemigo en la esfera
+L 0x80F7 segunda_mitad_de_la_vuelta la segunda mitad de la vuelta
+C 0x80F7 escribe distancia, rumbo, altitud y velocidad del blanco
+C 0x80FA borra el radar y pone a los enemigos
+C 0x80FD lleva el misil hacia el blanco
+C 0x8100 a veces, uno de los enemigos lanza un misil
+C 0x8103 lo que hace el misil enemigo mientras llega
+C 0x8106 lee las teclas de la cabina
+C 0x8109 quita el cartel CHANGE y hace parpadear WRN
+C 0x810C la pantalla que se ha dibujado en RAM
+C 0x810F a los dibujos de los dos tercios de arriba
+C 0x8112 4 KB en cada vuelta
+C 0x8115 copia a la VRAM sin que moleste la interrupcion
+C 0x8118 sube los sprites a la VRAM
+C 0x811B borra la pantalla de RAM y afina el ruido del motor
+C 0x811E envia veinte bytes al otro MSX
+C 0x8121 la fila 7 del teclado
+C 0x8126 ESC
+C 0x8128 una vuelta mas
+C 0x812B calla las tres voces
+C 0x812E empieza otra vez desde la portada
+B 0x8131 ===== PINTAR EN LA PANTALLA =====
+L 0x8131 rellena_un_rectangulo rellena un rectangulo: A, con que; C, ancho; D, alto en caracteres
+C 0x8131 el ancho, por ocho bytes
+C 0x8133 por 2
+C 0x8137 por 2
+C 0x813B por 2
+L 0x813F rellena_una_fila
+C 0x8141 rellena la VRAM sin que moleste la interrupcion
+L 0x814B rellena_la_vram rellena la VRAM sin que moleste la interrupcion
+C 0x814D que la interrupcion no toque la VRAM
+C 0x814F la interrupcion no debe tocar la VRAM
+C 0x8156 ya puede
+C 0x8158 la interrupcion no debe tocar la VRAM
+L 0x815D copia_a_la_vram copia a la VRAM sin que moleste la interrupcion
+C 0x815F que la interrupcion no toque la VRAM
+C 0x8161 la interrupcion no debe tocar la VRAM
+C 0x8168 ya puede
+C 0x816A la interrupcion no debe tocar la VRAM
+L 0x816F mira_el_disparo la barra o el gatillo del mando 2; de paso, remueve el azar
+C 0x816F la barra
+C 0x8176 el gatillo del mando 2
+C 0x817B el numero al azar
+C 0x817E el numero al azar
+L 0x8181 pone_un_punto pone un punto en la pantalla de RAM
+C 0x8181 de (C, E) a la direccion y al bit
+L 0x818A punto_en_la_vram
+C 0x8191 lee un byte de la VRAM
+C 0x8195 la pantalla en RAM: 4 KB
+L 0x819B lee_de_la_vram lee un byte de la VRAM
+C 0x819C que la interrupcion no toque la VRAM
+C 0x819E la interrupcion no debe tocar la VRAM
+C 0x81A6 ya puede
+C 0x81A8 la interrupcion no debe tocar la VRAM
+L 0x81AD escribe_en_la_vram escribe un byte en la VRAM
+C 0x81AF que la interrupcion no toque la VRAM
+C 0x81B1 la interrupcion no debe tocar la VRAM
+C 0x81B8 ya puede
+C 0x81BA la interrupcion no debe tocar la VRAM
+L 0x81BF donde_cae_el_punto de (C, E) a la direccion y al bit
+C 0x81C1 que punto del byte
+L 0x81CB sigue_el_punto
+C 0x81CE la columna, de ocho en ocho
+C 0x81D2 la fila, de ocho en ocho
+C 0x81D6 y la linea dentro del caracter
+C 0x81DA cada fila de caracteres, 256 bytes
+C 0x81E0 la pantalla en RAM: 4 KB
+L 0x81EB escribe_con_la_bios escribe C letras de (IY) con las del MSX
+C 0x81F3 por ocho
+C 0x81F5 por 8
+C 0x81F8 las letras de la BIOS
+C 0x81FF un caracter
+C 0x8202 copia a la VRAM sin que moleste la interrupcion
+C 0x8206 el siguiente
+C 0x820D escribe C letras de (IY) con las del MSX
+L 0x8210 escribe_con_las_del_panel escribe C letras de (IY) con las del panel
+C 0x8218 por ocho
+C 0x821A por 8
+C 0x8223 un caracter
+C 0x8226 copia a la VRAM sin que moleste la interrupcion
+C 0x822A el siguiente
+C 0x8231 escribe C letras de (IY) con las del panel
+L 0x8234 borra_la_pantalla_de_ram borra la pantalla de RAM y afina el ruido del motor
+C 0x8234 la pantalla en RAM: 4 KB
+C 0x8237 los 4 KB
+C 0x823A a cero
+L 0x823C borra_la_pantalla_de_ram_2
+C 0x823C la pantalla en RAM: 4 KB
+C 0x8247 la velocidad del jugador
+C 0x824B la velocidad entre noventa
+C 0x824E divide HL:DE entre BC; cociente en DE, resto en HL
+C 0x8252 cuanto mas deprisa, mas agudo es el motor
+C 0x8259 entre 2
+C 0x825B el volumen tambien sube
+C 0x825E los impactos que aguanta el jugador; con el bit 7, derribado
+C 0x8261 derribado: el motor, al maximo
+L 0x8267 volumen_del_motor
+C 0x8267 la voz C
+L 0x826C borra_la_ram pone a cero 12 KB de RAM, desde C000h
+C 0x826C el mapa, 72 por 78
+C 0x826F 12 KB
+C 0x8272 a cero
+L 0x8274 borra_la_ram_2
+C 0x8274 un cero
+C 0x827A 48 tandas de 256
+L 0x827D rellena_guardando
+C 0x827F rellena un rectangulo: A, con que; C, ancho; D, alto en caracteres
+L 0x8285 pone_un_punto_guardando pone un punto sin perder A ni HL
+C 0x8287 pone un punto en la pantalla de RAM
+B 0x828D ===== LAS TRES ESCALAS DEL VISOR =====
+L 0x828D escala_de_velocidad_a_la_izquierda escribe los numeros de la velocidad
+C 0x828D la velocidad del jugador
+C 0x8290 redondeando
+C 0x8298 un numero cada 25
+C 0x829B divide HL:DE entre BC; cociente en DE, resto en HL
+C 0x82A3 cuatro letras por numero
+C 0x82A8 lo que le falta para el numero siguiente
+C 0x82AB cuanto se corre la escala de velocidad
+C 0x82AE columna 16
+C 0x82B1 desde la linea 24
+C 0x82B6 cuatro letras
+C 0x82B9 escribe L letras del panel en la pantalla de RAM
+C 0x82BD 25 lineas mas abajo
+C 0x82C8 escribe L letras del panel en la pantalla de RAM
+C 0x82D6 escribe L letras del panel en la pantalla de RAM
+L 0x82D9 escala_de_altitud_a_la_derecha escribe los numeros de la altitud
+C 0x82D9 la altitud del jugador
+C 0x82DC redondeando
+C 0x82E4 un numero cada 25
+C 0x82E7 divide HL:DE entre BC; cociente en DE, resto en HL
+C 0x82EE tres letras por numero
+C 0x82F4 lo que le falta para el numero siguiente
+C 0x82F7 cuanto se corre la escala de altitud
+C 0x82FA columna 216
+C 0x8302 tres letras
+C 0x8305 escribe L letras del panel en la pantalla de RAM
+C 0x8314 escribe L letras del panel en la pantalla de RAM
+C 0x8322 escribe L letras del panel en la pantalla de RAM
+L 0x8325 escala_del_rumbo_arriba escribe los numeros del rumbo
+C 0x8325 el rumbo del jugador, en cuartos de grado (0 a 1439)
+C 0x8328 redondeando
+C 0x8330 un numero cada diez grados
+C 0x8333 divide HL:DE entre BC; cociente en DE, resto en HL
+C 0x833A tres letras por numero
+C 0x8340 lo que le falta para el numero siguiente
+C 0x8343 cuanto se corre la escala del rumbo
+C 0x8346 desde la columna 64
+C 0x8349 en la linea 8
+C 0x8353 escribe L letras del panel en la pantalla de RAM
+C 0x8357 cuarenta puntos a la derecha
+C 0x8362 escribe L letras del panel en la pantalla de RAM
+C 0x8370 escribe L letras del panel en la pantalla de RAM
+L 0x8373 descomprime_el_arcotangente monta la tabla del arcotangente
+C 0x8373 treinta y tres angulos
+C 0x8375 la tabla del arcotangente
+L 0x837E repite_el_angulo
+C 0x837E este angulo, tantas veces como diga la tabla
+C 0x8385 el angulo siguiente
+B 0x838A ===== EL GATILLO =====
+L 0x838A dispara mira si se dispara, y con que arma
+C 0x838A el gatillo del mando 1
+C 0x8393 la fila 6 del teclado
+C 0x8398 SHIFT
+L 0x839B que_arma
+C 0x839B lo que dura el cartel CHANGE
+C 0x839E se esta cambiando de arma
+C 0x83A0 el arma elegida: 0, canon; 1, misiles
+C 0x83A3 los misiles
+C 0x83A5 lanza un misil
+C 0x83AB un RET: hueco que quedo sin usar
+C 0x83AE dispara el canon
+L 0x83B1 punto_directo_a_la_vram enciende un punto en la VRAM, sin pasar por la RAM
+C 0x83B8 lee un byte de la VRAM
+C 0x83BC escribe un byte en la VRAM
+B 0x83BF ===== MOVER A LOS ENEMIGOS =====
+L 0x83BF mueve_a_los_enemigos mueve a los enemigos y calcula donde se ven
+C 0x83BF la ficha del primer enemigo
+C 0x83C3 0, un solo MSX; 1 o 2, que jugador es este
+C 0x83C6 con dos MSX, el enemigo es el otro jugador
+C 0x83C7 donde esta respecto al jugador, y en que punto de la pantalla
+C 0x83CA mueve a un enemigo segun su rumbo, su cabeceo y su velocidad
+C 0x83CD decide que hace, mas veces cuanto mas alto es el nivel
+C 0x83D0 donde esta respecto al jugador, y en que punto de la pantalla
+C 0x83D3 el nivel, menos uno
+C 0x83D6 desde el nivel 2, dos a la vez
+C 0x83D9 la ficha del segundo enemigo
+C 0x83DD mueve a un enemigo segun su rumbo, su cabeceo y su velocidad
+C 0x83E0 decide que hace, mas veces cuanto mas alto es el nivel
+C 0x83E3 donde esta respecto al jugador, y en que punto de la pantalla
+C 0x83E6 el nivel, menos uno
+C 0x83E9 desde el nivel 6, tres
+C 0x83EC la ficha del tercer enemigo
+C 0x83F0 mueve a un enemigo segun su rumbo, su cabeceo y su velocidad
+C 0x83F3 decide que hace, mas veces cuanto mas alto es el nivel
+C 0x83F6 donde esta respecto al jugador, y en que punto de la pantalla
+L 0x83F9 prepara_el_nivel prepara el nivel y empieza
+C 0x83F9 devuelve el color y los nombres
+C 0x83FC la pantalla del nivel
+C 0x83FF prepara los dibujos de los sprites y su tabla
+C 0x8402 el nivel, menos uno
+C 0x8405 el nivel 5 es de noche
+C 0x8409 las balas, en rojo
+C 0x840B la primera bala: color
+C 0x840E la segunda bala: color
+L 0x8411 prepara_al_jugador
+C 0x8414 el rumbo del jugador, en cuartos de grado (0 a 1439)
+C 0x8417 el alabeo del jugador
+C 0x841A la X del jugador
+C 0x841D la Y del jugador
+C 0x8421 lo que falta para que llegue el misil propio
+C 0x8424 lo que falta para que llegue el misil enemigo
+C 0x8427 sin uso: solo se pone a cero y se envia
+C 0x842A los impactos dados con el canon
+C 0x842D los impactos recibidos del otro MSX
+C 0x8430 la cuenta de la explosion del primer enemigo
+C 0x8433 D5h: el jugador se ha estrellado
+C 0x8436 se ha derribado al otro jugador con un misil
+C 0x8439 el otro jugador nos ha derribado con un misil
+C 0x843C 0, un solo MSX; 1 o 2, que jugador es este
+C 0x843F con dos MSX, cada uno sale de un sitio
+C 0x8442 la Y del jugador
+C 0x8445 el nivel, menos uno
+C 0x844A el combustible
+C 0x8450 el que toca
+C 0x8452 los misiles que quedan
+C 0x8458 el que toca
+C 0x845A los aviones que faltan por derribar
+C 0x845D el nivel, menos uno
+C 0x8460 aguanta seis mas el nivel
+C 0x8462 los impactos que aguanta el jugador; con el bit 7, derribado
+C 0x8465 quinientas balas
+C 0x8468 las balas que quedan
+C 0x846B empieza en 48
+C 0x846D la separacion entre rayas, segun la altitud
+C 0x8470 400 de velocidad
+C 0x8473 la velocidad del jugador
+C 0x8476 1.250 de altitud
+C 0x8479 la altitud del jugador
+C 0x847C el radar, hacia abajo
+C 0x847F lo que abarca el radar: 006Eh, hacia abajo; 01D6h, hacia arriba
+C 0x8482 0, un solo MSX; 1 o 2, que jugador es este
+C 0x8485 un solo MSX
+C 0x8489 la ficha del primer enemigo
+C 0x848D el enemigo elegido como blanco
+C 0x8491 saca un enemigo nuevo, a lo lejos
+C 0x8494 el nivel, menos uno
+C 0x8497 el segundo, desde el nivel 2
+C 0x849C la ficha del segundo enemigo
+C 0x84A0 saca un enemigo nuevo, a lo lejos
+C 0x84A3 el nivel, menos uno
+C 0x84A6 el tercero, desde el nivel 6
+C 0x84AB la ficha del tercer enemigo
+C 0x84AF saca un enemigo nuevo, a lo lejos
+L 0x84B2 a_volar
+C 0x84B2 dibuja la cabina entera
+C 0x84B5 la pila, para volver a empezar
+C 0x84B9 0, un solo MSX; 1 o 2, que jugador es este
+C 0x84BC el jugador 2 empieza por la otra mitad: uno envia mientras el otro recibe
+C 0x84BE la segunda mitad de la vuelta
+C 0x84C1 una vuelta mas
+L 0x84C4 dibuja_el_combustible baja la aguja del combustible
+C 0x84C4 el combustible, byte alto
+C 0x84C7 un solo punto encendido
+L 0x84CA corre_la_aguja
+C 0x84CA un punto por cada 4.096
+C 0x84CF se va llenando por la derecha
+L 0x84D6 pinta_la_aguja
+C 0x84DA ocho lineas: un caracter
+C 0x84DD rellena la VRAM sin que moleste la interrupcion
+C 0x84E4 ocho lineas: un caracter
+C 0x84E7 rellena la VRAM sin que moleste la interrupcion
+B 0x84EA ===== LA INTERRUPCION =====
+L 0x84EA interrupcion
+C 0x84EA la cuenta de interrupciones
+C 0x84ED la cuenta de interrupciones
+C 0x84F0 la interrupcion no debe tocar la VRAM
+C 0x84F3 alguien esta usando la VRAM
+C 0x84F7 lleva las dos balas hacia la mira
+C 0x84FA la cuenta de interrupciones
+C 0x84FD un cuadro si y otro no, los sprites en otro orden
+C 0x8502 la mira: linea
+C 0x8505 los veinticuatro sprites, tal cual
+C 0x850B copia a la VRAM sin que moleste la interrupcion
+L 0x8511 sprites_en_otro_orden
+C 0x8511 la mira: linea
+C 0x8514 los cinco primeros
+C 0x851A copia a la VRAM sin que moleste la interrupcion
+C 0x851D el sprite del segundo enemigo: linea y columna
+C 0x8520 y los demas, cambiados de prioridad para que no desaparezcan siempre los mismos
+C 0x8526 copia a la VRAM sin que moleste la interrupcion
+C 0x8529 el misil enemigo: linea y columna
+C 0x852C ocho lineas: un caracter
+C 0x8532 copia a la VRAM sin que moleste la interrupcion
+C 0x8535 los destellos del primer enemigo
+C 0x853E copia a la VRAM sin que moleste la interrupcion
+L 0x8541 atiende_el_sonido
+C 0x8541 se tira la vuelta a la BIOS: no se lee el teclado
+C 0x8542 las interrupciones que faltan para atender el sonido
+C 0x8545 las interrupciones que faltan para atender el sonido
+C 0x8548 avanza las tres voces
+L 0x854B sale_de_la_interrupcion
+C 0x8553 todo lo que guardo la BIOS, en el orden contrario
+C 0x8554 y el otro juego de registros
+L 0x855B mueve_las_balas lleva las dos balas hacia la mira
+C 0x855D seis lineas arriba y cinco columnas
+C 0x8560 la primera bala: linea y columna
+C 0x8563 no esta en el aire
+C 0x8567 ya ha llegado arriba
+C 0x856B fuera de la pantalla
+L 0x856E apunta_la_primera_bala
+C 0x856E la primera bala: linea y columna
+L 0x8571 mueve_la_segunda_bala
+C 0x8571 la segunda bala: linea y columna
+C 0x8578 ya ha llegado arriba
+C 0x857C fuera de la pantalla
+L 0x857F apunta_la_segunda_bala
+C 0x857F la segunda bala: linea y columna
+L 0x8582 balas_movidas
+B 0x8583 ===== LAS MIRAS =====
+L 0x8583 dibuja_la_mira dibuja la mira del arma elegida
+C 0x8583 el arma elegida: 0, canon; 1, misiles
+C 0x8586 con misiles es un circulo que sigue al blanco
+C 0x858A la pantalla en RAM: 4 KB
+C 0x858D el centro de la pantalla
+C 0x8595 32 bytes
+C 0x8598 32 bytes
+C 0x859A la fila siguiente
+C 0x85A5 8 bytes
+C 0x85A7 al otro lado
+C 0x85B2 8 bytes
+C 0x85B4 la fila siguiente
+C 0x85BF 8 bytes
+C 0x85C1 al otro lado
+C 0x85CC 8 bytes
+C 0x85CE la fila siguiente
+C 0x85D6 32 bytes
+C 0x85D9 32 bytes
+C 0x85DB de entrada, en verde
+C 0x85DE mira si el enemigo dibujado en grande esta en la mira
+C 0x85E2 hay uno dentro
+C 0x85E7 el sprite del primer enemigo: linea y columna
+C 0x85EA la ficha del primer enemigo
+C 0x85EE mira si ese enemigo cae dentro de la mira
+C 0x85F9 la ficha del segundo enemigo
+C 0x85FD el sprite del segundo enemigo: linea y columna
+C 0x8600 mira si ese enemigo cae dentro de la mira
+C 0x8609 el sprite del tercer enemigo: linea y columna
+C 0x860E la ficha del tercer enemigo
+C 0x8612 mira si ese enemigo cae dentro de la mira
+L 0x8616 mira_del_canon
+C 0x8616 el centro exacto
+C 0x8619 la mira: color
+C 0x861C la mira: linea
+L 0x8620 mira_de_los_misiles
+C 0x8620 el sprite del primer enemigo: linea y columna
+C 0x8623 la ficha del primer enemigo
+C 0x8626 el enemigo elegido como blanco
+C 0x8629 el primero es el blanco
+C 0x862C el sprite del segundo enemigo: linea y columna
+C 0x862F la ficha del segundo enemigo
+C 0x8632 lo es el segundo
+C 0x8635 el sprite del tercer enemigo: linea y columna
+L 0x8638 sigue_al_blanco
+C 0x8639 muy a la izquierda
+C 0x863D muy a la derecha
+C 0x8642 muy arriba
+C 0x8646 muy abajo
+C 0x864A la mira: linea
+C 0x864D cuanto tardaria un misil en llegar
+C 0x8650 el tiempo hasta el blanco
+C 0x8653 a mas de 96 segundos no hay blanco
+C 0x8658 rojo: se puede disparar
+C 0x865A la mira: color
+L 0x8660 blanco_lejano
+C 0x8660 verde: todavia no
+C 0x8662 la mira: color
+L 0x8668 sin_blanco
+C 0x8668 la mira, fuera de la pantalla
+C 0x866B la mira: linea
+C 0x866E sin tiempo que contar
+C 0x8670 el tiempo hasta el blanco
+L 0x8673 escribe_el_tiempo
+C 0x8673 escribe los segundos que faltan
+L 0x8676 esta_en_la_mira mira si ese enemigo cae dentro de la mira
+C 0x8677 siete puntos de ancho
+C 0x867E y seis de alto
+C 0x8684 a que distancia esta, byte alto
+C 0x8687 y a menos de 512 de distancia
+C 0x868C que enemigo esta en la mira
+C 0x868F rojo
+L 0x8692 lanza_un_misil lanza un misil
+C 0x8692 lo que falta para que llegue el misil propio
+C 0x8695 ya hay uno en el aire
+C 0x8697 los misiles que quedan
+C 0x869A no le quedan
+C 0x869C el tiempo hasta el blanco
+C 0x869F no hay blanco
+C 0x86A3 lo que falta para que llegue el misil propio
+C 0x86A6 los misiles que quedan
+C 0x86AA los misiles que quedan
+C 0x86AD sale de un ala o de la otra
+C 0x86B2 por la izquierda
+L 0x86B8 por_la_derecha
+L 0x86BB misil_lanzado
+C 0x86BB el misil del jugador: linea
+C 0x86BE el ruido del misil
+C 0x86C0 hace sonar el efecto A, de 0 a 4
+C 0x86C3 un RET: hueco que quedo sin usar
+L 0x86C6 no_hay_mas_armas
+L 0x86C7 tiempo_hasta_el_blanco escribe los segundos que faltan
+C 0x86C7 lo que falta para que llegue el misil propio
+C 0x86CA el tiempo hasta el blanco
+C 0x86D2 tres vueltas por segundo
+C 0x86D5 con un misil en el aire, lo que le falta al misil
+L 0x86DB divide_el_tiempo
+C 0x86DB no hay blanco
+C 0x86DF divide HL:DE entre BC; cociente en DE, resto en HL
+C 0x86E3 pasa HL a dos cifras en texto
+C 0x86E6 las cifras del numero, desde las decenas
+C 0x86EA columna 200
+C 0x86ED linea 98
+C 0x86F0 dos cifras
+C 0x86F2 escribe L letras del panel en la pantalla de RAM
+C 0x86F5 letra de los segundos
+C 0x86FF y una S
+C 0x8701 escribe L letras del panel en la pantalla de RAM
+L 0x8704 enemigo_grande_en_la_mira mira si el enemigo dibujado en grande esta en la mira
+C 0x8704 el enemigo grande: primer cuarto
+C 0x8707 el enemigo grande: primer cuarto
+C 0x8708 diez puntos de alto
+C 0x8710 y once de ancho
+C 0x8716 rojo
+C 0x8718 que enemigo se dibuja en grande
+C 0x871B de su sprite, que enemigo es
+C 0x871D entre 4
+C 0x8721 que enemigo esta en la mira
+L 0x8725 cartel_y_piloto_wrn quita el cartel CHANGE y hace parpadear WRN
+C 0x8725 lo que dura el cartel CHANGE
+C 0x872C lo que dura el cartel CHANGE
+C 0x8736 nueve letras
+C 0x873B escribe C letras de (IY) con las del panel
+L 0x873E piloto_wrn
+C 0x873E en su sitio
+C 0x8741 el piloto WRN: linea y columna
+C 0x8744 la cuenta de vueltas
+C 0x8747 una vuelta si y otra no
+C 0x874A el piloto WRN: color
+C 0x874D lo que falta para que llegue el misil enemigo
+C 0x8750 no viene ningun misil
+C 0x8754 encendido entero
+C 0x8757 dos tiras de ocho lineas: el cristal del piloto
+C 0x875A el piloto WRN: color
+C 0x875D el piloto WRN: color
+C 0x875E de blanco a rojo y al reves
+L 0x8763 wrn_apagado
+C 0x8763 blanco
+L 0x8765 pinta_el_wrn
+C 0x8768 en rojo, pita
+C 0x876B el pitido
+C 0x876D hace sonar el efecto A, de 0 a 4
+L 0x8770 sube_los_sprites sube los sprites a la VRAM
+C 0x8770 la mira: linea
+C 0x8779 copia a la VRAM sin que moleste la interrupcion
+L 0x877C llena_de_ret llena C000h de RET: las llamadas a C000h, C004h, C008h... no hacen nada
+C 0x877C el mapa, 72 por 78
+C 0x877F 0 veces
+L 0x8781 llena_de_ret_2
+C 0x8781 un RET
+B 0x8789 ===== LA CABINA =====
+L 0x8789 dibuja_la_cabina dibuja la cabina entera
+C 0x8789 negro sobre gris
+C 0x878B toda la pantalla
+C 0x878D 32 unidades por punto
+C 0x8792 rellena un rectangulo: A, con que; C, ancho; D, alto en caracteres
+C 0x8795 llena el panel de trama
+C 0x8798 el nivel, menos uno
+C 0x879B el nivel 5
+C 0x879F de noche: blanco sobre negro
+L 0x87A4 cielo_del_nivel_7
+C 0x87A4 el nivel 7
+C 0x87A8 blanco sobre gris: nublado
+L 0x87AD cielo_azul
+C 0x87AD blanco sobre azul
+L 0x87AF pinta_el_cielo
+C 0x87AF los dos tercios de arriba
+C 0x87B1 32 unidades por punto
+C 0x87B6 rellena un rectangulo: A, con que; C, ancho; D, alto en caracteres
+C 0x87B9 la esfera grande: amarillo sobre verde
+C 0x87C2 rellena un rectangulo: A, con que; C, ancho; D, alto en caracteres
+C 0x87C5 sus datos: negro sobre verde
+C 0x87CE rellena un rectangulo: A, con que; C, ancho; D, alto en caracteres
+C 0x87DA rellena un rectangulo: A, con que; C, ancho; D, alto en caracteres
+C 0x87DD los rotulos: blanco sobre negro
+C 0x87E6 rellena un rectangulo: A, con que; C, ancho; D, alto en caracteres
+C 0x87E9 MANUAL, SEMI-AUTO o AUTOPILOT
+C 0x87F5 escribe C letras de (IY) con las del panel
+C 0x8801 escribe C letras de (IY) con las del panel
+C 0x880D escribe C letras de (IY) con las del panel
+C 0x8819 escribe C letras de (IY) con las del panel
+C 0x8825 escribe C letras de (IY) con las del MSX
+C 0x8828 letras del blanco
+C 0x882C una letra: R, la distancia
+C 0x8831 escribe C letras de (IY) con las del MSX
+C 0x8834 I, el rumbo
+C 0x8839 escribe C letras de (IY) con las del MSX
+C 0x883C A, la altitud
+C 0x8841 escribe C letras de (IY) con las del MSX
+C 0x8844 S, la velocidad
+C 0x8849 escribe C letras de (IY) con las del MSX
+C 0x884F cinco rayas
+C 0x8854 con una linea azul debajo de cada rotulo
+L 0x8856 raya_bajo_el_rotulo
+C 0x8857 nueve caracteres
+L 0x8859 raya_bajo_el_rotulo_2
+C 0x8859 escribe un byte en la VRAM
+C 0x886A fila del panel
+C 0x886E escribe C letras de (IY) con las del panel
+C 0x8876 fila del panel
+C 0x887A escribe C letras de (IY) con las del panel
+C 0x8880 dibuja un lado del panel
+C 0x8886 dibuja un lado del panel
+C 0x888C once caracteres
+L 0x8891 borde_izquierdo
+C 0x8891 en negro
+C 0x8893 escribe un byte en la VRAM
+C 0x8899 cuatro lineas que separan el cielo del panel
+C 0x889C cuatro caracteres
+C 0x88A5 copia a la VRAM sin que moleste la interrupcion
+C 0x88A8 32 bytes
+C 0x88B1 copia a la VRAM sin que moleste la interrupcion
+C 0x88B4 32 bytes
+C 0x88BD copia a la VRAM sin que moleste la interrupcion
+C 0x88C0 32 bytes
+C 0x88C9 copia a la VRAM sin que moleste la interrupcion
+C 0x88CF la esfera pequena, en verde oscuro
+C 0x88D4 rellena un rectangulo: A, con que; C, ancho; D, alto en caracteres
+C 0x88DA y su circulo, en amarillo
+C 0x88DF rellena un rectangulo: A, con que; C, ancho; D, alto en caracteres
+C 0x88E2 los diez tornillos
+C 0x88E5 pone un tornillo del panel en la columna H, fila L
+C 0x88EB pone un tornillo del panel en la columna H, fila L
+C 0x88F1 pone un tornillo del panel en la columna H, fila L
+C 0x88F7 pone un tornillo del panel en la columna H, fila L
+C 0x88FD pone un tornillo del panel en la columna H, fila L
+C 0x8903 pone un tornillo del panel en la columna H, fila L
+C 0x8909 pone un tornillo del panel en la columna H, fila L
+C 0x890F pone un tornillo del panel en la columna H, fila L
+C 0x8915 pone un tornillo del panel en la columna H, fila L
+C 0x891B pone un tornillo del panel en la columna H, fila L
+C 0x891E borra la pantalla de RAM y afina el ruido del motor
+C 0x8921 escribe los puntos en el panel
+C 0x8924 los cuatro pilotos
+C 0x8927 dibuja el marco de un piloto
+C 0x892D dibuja el marco de un piloto
+C 0x8933 dibuja el marco de un piloto
+C 0x8939 dibuja el marco de un piloto
+C 0x893E y sus cuatro letreros
+C 0x8945 escribe C letras de (IY) con las del panel
+C 0x894D escribe C letras de (IY) con las del panel
+C 0x8955 escribe C letras de (IY) con las del panel
+C 0x895D escribe C letras de (IY) con las del panel
+L 0x8961 escala_vertical dibuja los puntos de una escala vertical
+C 0x8961 un punto cada cinco lineas
+L 0x8965 escala_vertical_2
+L 0x896B escala_vertical_3
+L 0x896D punto_de_la_escala
+C 0x896D pone un punto sin perder A ni HL
+C 0x8971 pone un punto sin perder A ni HL
+L 0x897C rayas_largas tres rayas mas largas, donde van los numeros
+C 0x897E pone un punto sin perder A ni HL
+C 0x8981 cada 25 lineas
+C 0x8984 pone un punto sin perder A ni HL
+C 0x898A pone un punto sin perder A ni HL
+L 0x898E puntos_de_la_velocidad dibuja la escala de la velocidad
+C 0x898E cuanto se corre la escala de velocidad
+C 0x8997 quince puntos
+C 0x8999 dibuja los puntos de una escala vertical
+C 0x899C cuanto se corre la escala de velocidad
+C 0x89A5 tres rayas mas largas, donde van los numeros
+C 0x89A8 borra lo que sobresale por arriba
+C 0x89AB cinco caracteres
+C 0x89AD borra B bytes de la pantalla de RAM
+C 0x89B0 y por abajo
+C 0x89B5 borra B bytes de la pantalla de RAM
+L 0x89B9 puntos_de_la_altitud dibuja la escala de la altitud y las marcas fijas
+C 0x89B9 cuanto se corre la escala de altitud
+C 0x89C2 quince puntos
+C 0x89C4 dibuja los puntos de una escala vertical
+C 0x89C7 cuanto se corre la escala de altitud
+C 0x89D0 tres rayas mas largas, donde van los numeros
+C 0x89D3 borra lo que sobresale por arriba
+C 0x89D8 borra B bytes de la pantalla de RAM
+C 0x89DB y por abajo
+C 0x89E0 borra B bytes de la pantalla de RAM
+C 0x89E8 borra B bytes de la pantalla de RAM
+C 0x8A05 la marca del rumbo, cuatro puntos
+C 0x8A0B pone un punto en la pantalla de RAM
+C 0x8A0F pone un punto en la pantalla de RAM
+C 0x8A13 pone un punto en la pantalla de RAM
+C 0x8A17 pone un punto en la pantalla de RAM
+C 0x8A1A la de la velocidad
+C 0x8A20 pone un punto en la pantalla de RAM
+C 0x8A24 pone un punto en la pantalla de RAM
+C 0x8A28 pone un punto en la pantalla de RAM
+C 0x8A2C pone un punto en la pantalla de RAM
+C 0x8A2F y la de la altitud
+C 0x8A32 pone un punto en la pantalla de RAM
+C 0x8A36 pone un punto en la pantalla de RAM
+C 0x8A3A pone un punto en la pantalla de RAM
+C 0x8A3E pone un punto en la pantalla de RAM
+L 0x8A42 puntos_del_rumbo dibuja la escala del rumbo
+C 0x8A42 cuanto se corre la escala del rumbo
+C 0x8A4B un punto cada ocho columnas
+L 0x8A4F puntos_del_rumbo_2
+L 0x8A55 puntos_del_rumbo_3
+C 0x8A57 quince puntos
+L 0x8A59 punto_del_rumbo
+C 0x8A59 pone un punto sin perder A ni HL
+C 0x8A5D pone un punto sin perder A ni HL
+C 0x8A67 las tres rayas de los numeros
+C 0x8A6D cuanto se corre la escala del rumbo
+C 0x8A72 pone un punto sin perder A ni HL
+C 0x8A76 pone un punto sin perder A ni HL
+C 0x8A7D pone un punto sin perder A ni HL
+C 0x8A81 pone un punto sin perder A ni HL
+C 0x8A88 pone un punto sin perder A ni HL
+C 0x8A8C pone un punto sin perder A ni HL
+C 0x8A90 borra lo que sobresale por la izquierda
+C 0x8A95 borra B bytes de la pantalla de RAM
+C 0x8A9D borra B bytes de la pantalla de RAM
+C 0x8AA0 y por la derecha
+C 0x8AA5 borra B bytes de la pantalla de RAM
+C 0x8AAD borra B bytes de la pantalla de RAM
+L 0x8AB1 columna_del_panel dibuja un lado del panel
+C 0x8AB1 seis filas
+L 0x8AB5 columna_del_panel_2
+C 0x8AB7 fila del panel
+C 0x8ABB escribe C letras de (IY) con las del panel
+L 0x8AC5 prepara_el_vdp sprites de 16 por 16 y dibujos ampliados
+C 0x8AC5 el registro 1
+C 0x8ACA sprites de 16 por 16
+C 0x8AD6 los dibujos pequenos de los enemigos, ya ampliados
+C 0x8ADA amplia tres tamanos de cada postura
+C 0x8AE1 los dibujos pequenos, segunda mitad
+C 0x8AE5 amplia tres tamanos de cada postura
+C 0x8AE8 amplia los dibujos grandes
+L 0x8AEB prepara_los_sprites prepara los dibujos de los sprites y su tabla
+C 0x8AF1 un sprite de 16 por 16
+C 0x8AF4 copia a la VRAM sin que moleste la interrupcion
+C 0x8AF7 una diagonal de ocho puntos: la bala
+L 0x8AFE dibuja_la_bala
+C 0x8AFE escribe un byte en la VRAM
+C 0x8B01 por 2
+C 0x8B05 y otra igual
+L 0x8B0C dibuja_la_otra_bala
+C 0x8B0C escribe un byte en la VRAM
+C 0x8B0F por 2
+C 0x8B13 punto de la esfera
+C 0x8B1C copia a la VRAM sin que moleste la interrupcion
+C 0x8B1F punto de la esfera
+C 0x8B28 copia a la VRAM sin que moleste la interrupcion
+C 0x8B2B punto de la esfera
+C 0x8B34 copia a la VRAM sin que moleste la interrupcion
+C 0x8B37 misil izquierda
+C 0x8B3A el sprite del misil, mitad izquierda
+C 0x8B40 4 bytes
+C 0x8B42 misil derecha
+C 0x8B45 el sprite del misil, mitad derecha
+C 0x8B4B 4 bytes
+C 0x8B4D el sprite del misil
+C 0x8B53 32 bytes
+C 0x8B56 copia a la VRAM sin que moleste la interrupcion
+C 0x8B5F 32 bytes
+C 0x8B62 copia a la VRAM sin que moleste la interrupcion
+C 0x8B68 dos tiras de ocho lineas: el cristal del piloto
+C 0x8B6E dos tiras de ocho lineas: el cristal del piloto
+C 0x8B74 dos tiras de ocho lineas: el cristal del piloto
+C 0x8B7A dos tiras de ocho lineas: el cristal del piloto
+C 0x8B80 dos tiras de ocho lineas: el cristal del piloto
+C 0x8B89 32 bytes
+C 0x8B8C copia a la VRAM sin que moleste la interrupcion
+C 0x8B95 32 bytes
+C 0x8B98 copia a la VRAM sin que moleste la interrupcion
+C 0x8BA1 32 bytes
+C 0x8BA4 copia a la VRAM sin que moleste la interrupcion
+C 0x8BA7 fuera de la pantalla
+C 0x8BA9 la mira: linea
+C 0x8BAC a cero
+C 0x8BAE la mira: columna
+C 0x8BB1 a cero
+C 0x8BB3 la mira: dibujo
+C 0x8BB6 la mira, verde
+C 0x8BB8 la mira: color
+C 0x8BBB fuera de la pantalla
+C 0x8BBD los treinta y dos sprites
+C 0x8BC2 la mira: linea
+L 0x8BC5 esconde_los_sprites
+C 0x8BC5 la mira: linea
+C 0x8BC9 negra
+C 0x8BCC la primera bala: dibujo y color
+C 0x8BD1 la segunda bala: dibujo y color
+C 0x8BD4 celeste
+C 0x8BD7 el primer punto de la esfera: dibujo y color
+C 0x8BDA negro
+C 0x8BDD el segundo punto de la esfera: dibujo y color
+C 0x8BE0 blanco
+C 0x8BE3 el tercer punto de la esfera: dibujo y color
+C 0x8BE6 gris
+C 0x8BE9 el sprite del primer enemigo: dibujo y color
+C 0x8BEE el sprite del segundo enemigo: dibujo y color
+C 0x8BF3 el sprite del tercer enemigo: dibujo y color
+C 0x8BF6 amarillo
+C 0x8BF9 el misil del jugador: dibujo
+C 0x8BFC negro
+C 0x8BFF el misil enemigo: dibujo y color
+C 0x8C02 gris
+C 0x8C05 el enemigo grande: dibujo y color del primer cuarto
+C 0x8C0A el enemigo grande: dibujo y color del segundo cuarto
+C 0x8C0F el enemigo grande: dibujo y color del tercer cuarto
+C 0x8C14 el enemigo grande: dibujo y color del ultimo cuarto
+C 0x8C17 en el panel
+C 0x8C1A el piloto WRN: linea y columna
+C 0x8C1D blanco
+C 0x8C20 el piloto WRN: dibujo y color
+C 0x8C23 negro
+C 0x8C26 los destellos del primer enemigo: dibujo y color
+C 0x8C2C los destellos del segundo enemigo: dibujo y color
+C 0x8C32 los destellos del tercer enemigo: dibujo y color
+C 0x8C35 debajo del anterior
+C 0x8C38 el piloto EJT: linea y columna
+C 0x8C3B blanco
+C 0x8C3E el piloto EJT: dibujo y color
+C 0x8C41 debajo del anterior
+C 0x8C44 el piloto ECM: linea y columna
+C 0x8C47 blanco
+C 0x8C4A el piloto ECM: dibujo y color
+C 0x8C4D debajo del anterior
+C 0x8C50 la aguja del combustible: linea y columna
+C 0x8C53 verde
+C 0x8C56 la aguja del combustible: dibujo y color
+C 0x8C5C el fondo del piloto FUL: linea y columna
+C 0x8C5F blanco
+C 0x8C62 el fondo del piloto FUL: dibujo y color
+C 0x8C65 la mira: linea
+C 0x8C6E copia a la VRAM sin que moleste la interrupcion
+L 0x8C72 franja_del_borde cuatro lineas que separan el cielo del panel
+C 0x8C72 treinta y dos caracteres
+L 0x8C7A linea_celeste
+C 0x8C7A en azul claro
+C 0x8C7C escribe un byte en la VRAM
+C 0x8C82 32 veces
+L 0x8C87 linea_negra
+C 0x8C87 en negro
+C 0x8C89 escribe un byte en la VRAM
+C 0x8C8F 32 veces
+L 0x8C94 linea_azul
+C 0x8C94 en azul
+C 0x8C96 escribe un byte en la VRAM
+C 0x8C9C 32 veces
+L 0x8CA1 otra_linea_celeste
+C 0x8CA1 en azul claro
+C 0x8CA3 escribe un byte en la VRAM
+L 0x8CAA apunta_el_sprite apunta linea y columna
+C 0x8CAA su linea en la esfera
+C 0x8CAD su columna en la esfera
+L 0x8CB1 espera_el_disparo espera a que se pulse y se suelte
+C 0x8CB1 la barra o el gatillo del mando 2; de paso, remueve el azar
+C 0x8CB4 espera a que se pulse y se suelte
+L 0x8CB6 espera_a_que_se_suelte
+C 0x8CB6 la barra o el gatillo del mando 2; de paso, remueve el azar
+B 0x8CBC ===== EL SUELO Y EL HORIZONTE =====
+L 0x8CBC dibuja_el_suelo dibuja el horizonte y las rayas del suelo
+C 0x8CBC calcula por donde pasa el horizonte
+C 0x8CBF el punto del horizonte, X
+C 0x8CC3 el punto del horizonte, Y
+C 0x8CC8 el horizonte no se ve
+C 0x8CC9 sin horizonte y bajando: todo azul claro
+C 0x8CCC pone un punto sin perder A ni HL
+C 0x8CD3 lee un byte de la VRAM
+C 0x8CD6 no se veia mas que suelo
+C 0x8CDB otra vez el azul del cielo
+C 0x8CDE 32 unidades por punto
+C 0x8CE2 rellena un rectangulo: A, con que; C, ancho; D, alto en caracteres
+C 0x8CE5 cuatro lineas que separan el cielo del panel
+L 0x8CE9 acerca_el_suelo
+C 0x8CE9 por donde va el suelo que se acerca
+C 0x8CEC la velocidad del jugador
+C 0x8CF2 el suelo se repite cada siete pasos
+C 0x8CF6 vuelve a empezar
+L 0x8CF8 acerca_el_suelo_2
+C 0x8CF9 por donde va el suelo que se acerca
+C 0x8CFE la profundidad de la linea del suelo
+C 0x8D01 la tabla del seno, 256 entradas
+C 0x8D04 el alabeo del jugador
+C 0x8D07 el alabeo, en media vuelta
+C 0x8D09 por 2
+C 0x8D10 una raya hacia los dos lados, con la inclinacion del alabeo
+C 0x8D13 las rayas que salen del horizonte, a un lado y al otro
+L 0x8D16 otra_raya_del_suelo
+C 0x8D16 la raya siguiente, cada vez mas separada
+C 0x8D1A ya no caben mas
+C 0x8D1C pone un punto sin perder A ni HL
+C 0x8D1F una raya hacia los dos lados, con la inclinacion del alabeo
+L 0x8D25 raya_segun_el_alabeo una raya hacia los dos lados, con la inclinacion del alabeo
+C 0x8D25 el alabeo del jugador
+C 0x8D2C en que octavo esta
+C 0x8D30 cerca de la horizontal
+C 0x8D34 hacia la izquierda y arriba: un punto de cada cuatro
+C 0x8D39 hacia la derecha y abajo: un punto de cada cuatro
+L 0x8D3C raya_de_pie
+C 0x8D3C hacia arriba y a la izquierda: un punto de cada cuatro
+C 0x8D41 hacia abajo y a la derecha: un punto de cada cuatro
+L 0x8D44 raya_al_otro_lado
+C 0x8D44 cerca de la horizontal
+C 0x8D48 hacia abajo y a la izquierda: un punto de cada cuatro
+C 0x8D4D hacia arriba y a la derecha: un punto de cada cuatro
+L 0x8D50 raya_tumbada
+C 0x8D50 hacia la izquierda y abajo: un punto de cada cuatro
+C 0x8D55 hacia la derecha y arriba: un punto de cada cuatro
+B 0x8D58 ===== OCHO MANERAS DE TRAZAR UNA RAYA =====
+L 0x8D58 raya_izquierda_arriba hacia la izquierda y arriba: un punto de cada cuatro
+C 0x8D58 el redondeo
+L 0x8D5A raya_1
+C 0x8D5A hasta el borde
+C 0x8D64 sube una linea cada vez que se pasa de 256
+L 0x8D65 raya_1b
+L 0x8D6A raya_1c
+L 0x8D6F raya_1d
+L 0x8D74 raya_1e
+C 0x8D77 pone un punto en la pantalla de RAM
+L 0x8D7E raya_izquierda_abajo hacia la izquierda y abajo: un punto de cada cuatro
+C 0x8D7E el redondeo
+L 0x8D80 raya_2
+C 0x8D80 hasta el borde
+C 0x8D84 o hasta el panel
+C 0x8D8C baja una linea cada vez que se pasa de 256
+L 0x8D8D raya_2b
+L 0x8D92 raya_2c
+L 0x8D97 raya_2d
+L 0x8D9C raya_2e
+C 0x8D9F pone un punto en la pantalla de RAM
+L 0x8DA6 raya_abajo_izquierda hacia abajo y a la izquierda: un punto de cada cuatro
+C 0x8DA6 el redondeo
+L 0x8DA8 raya_3
+C 0x8DA8 hasta el borde
+C 0x8DAC o hasta el panel
+C 0x8DB4 una columna cada vez que se pasa de 256
+L 0x8DB5 raya_3b
+L 0x8DBA raya_3c
+L 0x8DBF raya_3d
+L 0x8DC4 raya_3e
+C 0x8DC7 pone un punto en la pantalla de RAM
+L 0x8DCE raya_arriba_izquierda hacia arriba y a la izquierda: un punto de cada cuatro
+C 0x8DCE el redondeo
+L 0x8DD0 raya_4
+C 0x8DD0 hasta el borde
+C 0x8DDA una columna cada vez que se pasa de 256
+L 0x8DDB raya_4b
+L 0x8DE0 raya_4c
+L 0x8DE5 raya_4d
+L 0x8DEA raya_4e
+C 0x8DED pone un punto en la pantalla de RAM
+L 0x8DF4 raya_derecha_abajo hacia la derecha y abajo: un punto de cada cuatro
+C 0x8DF4 el redondeo
+L 0x8DF6 raya_5
+C 0x8DF6 hasta el borde
+C 0x8DFA o hasta el panel
+C 0x8E02 baja una linea cada vez que se pasa de 256
+L 0x8E03 raya_5b
+L 0x8E08 raya_5c
+L 0x8E0D raya_5d
+L 0x8E12 raya_5e
+C 0x8E15 pone un punto en la pantalla de RAM
+L 0x8E1C raya_derecha_arriba hacia la derecha y arriba: un punto de cada cuatro
+C 0x8E1C el redondeo
+L 0x8E1E raya_6
+C 0x8E1E hasta el borde
+C 0x8E22 o hasta arriba
+C 0x8E2A sube una linea cada vez que se pasa de 256
+L 0x8E2B raya_6b
+L 0x8E30 raya_6c
+L 0x8E35 raya_6d
+L 0x8E3A raya_6e
+C 0x8E3D pone un punto en la pantalla de RAM
+L 0x8E44 raya_abajo_derecha hacia abajo y a la derecha: un punto de cada cuatro
+C 0x8E44 el redondeo
+L 0x8E46 raya_7
+C 0x8E46 hasta el borde
+C 0x8E4A o hasta el panel
+C 0x8E52 una columna cada vez que se pasa de 256
+L 0x8E53 raya_7b
+L 0x8E58 raya_7c
+L 0x8E5D raya_7d
+L 0x8E62 raya_7e
+C 0x8E65 pone un punto en la pantalla de RAM
+L 0x8E6C raya_arriba_derecha hacia arriba y a la derecha: un punto de cada cuatro
+C 0x8E6C el redondeo
+L 0x8E6E raya_8
+C 0x8E6E hasta el borde
+C 0x8E72 o hasta arriba
+C 0x8E7A una columna cada vez que se pasa de 256
+L 0x8E7B raya_8b
+L 0x8E80 raya_8c
+L 0x8E85 raya_8d
+L 0x8E8A raya_8e
+C 0x8E8D pone un punto en la pantalla de RAM
+L 0x8E94 centro_del_horizonte calcula por donde pasa el horizonte
+C 0x8E94 el cabeceo, con un poco mas cuanto mas alto se vuela
+C 0x8E97 la tabla del seno, 256 entradas
+C 0x8E9A el alabeo del jugador
+C 0x8EA2 la tabla del seno, 256 entradas
+C 0x8EA4 el seno del alabeo
+C 0x8EA7 el cabeceo con el que se dibuja el suelo
+C 0x8EAA hacia abajo
+C 0x8EAF sin signo
+L 0x8EB1 centro_del_horizonte_2
+C 0x8EB2 por 2
+C 0x8EB5 multiplica E por C; resultado en HL
+C 0x8EBB del seno al coseno
+C 0x8EBE el coseno del alabeo
+C 0x8EC1 multiplica E por C; resultado en HL
+C 0x8EC6 de momento, no se ve
+C 0x8EC8 hacia que lado se corre, segun el alabeo y el cabeceo
+C 0x8ECC hacia que lado
+C 0x8ECD la columna del centro
+L 0x8ED7 horizonte_a_la_izquierda
+L 0x8ED9 altura_del_horizonte
+C 0x8EDC la linea del centro
+L 0x8EE5 horizonte_mas_arriba
+L 0x8EE6 horizonte_visible
+C 0x8EE6 cae en el panel
+C 0x8EEA se ve
+L 0x8EEF signos_del_horizonte hacia que lado se corre, segun el alabeo y el cabeceo
+C 0x8EEF el cabeceo con el que se dibuja el suelo
+C 0x8EF4 boca abajo
+L 0x8EFF boca_abajo
+L 0x8F02 signos_del_horizonte_2
+C 0x8F02 el alabeo del jugador
+C 0x8F05 girado a un lado
+C 0x8F0A se cambia el signo de los lados
+C 0x8F0E el alabeo del jugador
+L 0x8F11 signos_del_horizonte_3
+C 0x8F11 todavia derecho
+C 0x8F16 todavia derecho
+C 0x8F1C se cambia el signo de la altura
+L 0x8F1F signos_del_horizonte_4
+C 0x8F20 el cabeceo con el que se dibuja el suelo
+C 0x8F25 hacia abajo, los dos al reves
+L 0x8F31 signos_apuntados
+C 0x8F31 los signos del horizonte
+L 0x8F37 siguiente_raya_del_suelo la raya siguiente, cada vez mas separada
+C 0x8F38 la profundidad de la linea del suelo
+C 0x8F3D cada paso crece en seis: asi se hace la perspectiva
+C 0x8F44 se acabo
+L 0x8F49 siguiente_raya_2
+C 0x8F4A la profundidad de la linea del suelo
+C 0x8F4E el seno del alabeo
+C 0x8F54 multiplica E por C; resultado en HL
+C 0x8F59 el coseno del alabeo
+C 0x8F5E multiplica E por C; resultado en HL
+C 0x8F65 los signos del horizonte
+C 0x8F6A el punto del horizonte, X
+L 0x8F75 raya_hacia_el_otro_lado
+L 0x8F77 raya_altura
+C 0x8F7B el punto del horizonte, Y
+C 0x8F82 cae en el panel
+L 0x8F89 raya_mas_arriba
+L 0x8F8C raya_visible
+C 0x8F8F 0 veces
+L 0x8F91 raya_calculada
+L 0x8F93 borra_un_trozo borra B bytes de la pantalla de RAM
+C 0x8F95 la pantalla en RAM: 4 KB
+L 0x8F99 borra_un_trozo_2
+B 0x8F9E ===== LA ESFERA PEQUENA =====
+L 0x8F9E pinta_la_esfera pone a cada enemigo en la esfera
+C 0x8F9E la ficha del primer enemigo
+C 0x8FA2 el primer enemigo en la esfera del radar
+C 0x8FA6 pone un enemigo en la esfera, visto desde arriba
+C 0x8FA9 0, un solo MSX; 1 o 2, que jugador es este
+C 0x8FAC un solo MSX
+C 0x8FAE el nivel, menos uno
+C 0x8FB1 el segundo, desde el nivel 2
+C 0x8FB4 lleva las dos balas hacia la mira
+C 0x8FB7 la ficha del segundo enemigo
+C 0x8FBB el segundo enemigo en la esfera del radar
+C 0x8FBF pone un enemigo en la esfera, visto desde arriba
+C 0x8FC2 el nivel, menos uno
+C 0x8FC5 el tercero, desde el nivel 6
+C 0x8FC8 la ficha del tercer enemigo
+C 0x8FCC el tercer enemigo en la esfera del radar
+C 0x8FD0 pone un enemigo en la esfera, visto desde arriba
+L 0x8FD3 enemigo_en_la_esfera pone un enemigo en la esfera, visto desde arriba
+C 0x8FD3 a que distancia esta, byte alto
+C 0x8FD6 la distancia, entre 512
+C 0x8FD9 fuera de la esfera
+C 0x8FDF en que direccion esta
+C 0x8FE2 el rumbo del jugador, en vueltas de 256
+C 0x8FE6 segun hacia donde mira el jugador
+C 0x8FE7 cuenta o punto de trabajo, X
+C 0x8FED la tabla del seno, 256 entradas
+C 0x8FF2 la tabla del seno, 256 entradas
+C 0x8FF3 multiplica E por C; resultado en HL
+C 0x8FF8 del seno al coseno
+C 0x8FFC multiplica E por C; resultado en HL
+C 0x9003 la columna del centro
+C 0x9006 cuenta o punto de trabajo, X
+C 0x9009 a un lado o al otro
+L 0x9012 a_la_izquierda_de_la_esfera
+C 0x9012 sin acarreo, para restar
+L 0x9016 altura_en_la_esfera
+C 0x9016 la linea del centro
+C 0x901B delante o detras
+L 0x9023 detras_en_la_esfera
+L 0x9025 apunta_en_la_esfera
+C 0x9026 apunta linea y columna
+L 0x9029 fuera_de_la_esfera
+C 0x902C apunta linea y columna
+B 0x902F ===== LOS DATOS DEL BLANCO =====
+L 0x902F datos_del_blanco escribe distancia, rumbo, altitud y velocidad del blanco
+C 0x902F el enemigo elegido como blanco
+C 0x9033 a que distancia esta, byte bajo
+C 0x9036 a que distancia esta, byte alto
+C 0x9039 a mas de 15.360 no llega el radar
+L 0x903F escribe_los_datos
+C 0x9042 la distancia, entre 26
+C 0x9045 divide HL:DE entre BC; cociente en DE, resto en HL
+C 0x9048 pasa DE a cinco cifras en texto
+C 0x904B las cifras del numero, desde las centenas
+C 0x9051 tras la R
+C 0x9054 escribe C letras de (IY) con las del MSX
+C 0x9057 en que direccion esta
+C 0x905C de 256 a 360 grados
+C 0x905F multiplica HL por BC; resultado en BC:DE
+C 0x9064 pasa HL a tres cifras en texto
+C 0x9067 las cifras del numero, desde las centenas
+C 0x906D tras la I
+C 0x9070 escribe C letras de (IY) con las del MSX
+C 0x9073 su altitud, byte bajo
+C 0x9076 su altitud, byte alto
+C 0x907C la altitud, entre cincuenta
+C 0x907F divide HL:DE entre BC; cociente en DE, resto en HL
+C 0x9083 pasa HL a dos cifras en texto
+C 0x9086 las cifras del numero, desde las decenas
+C 0x908C tras la A
+C 0x908F escribe C letras de (IY) con las del MSX
+C 0x9092 su velocidad, byte bajo
+C 0x9095 su velocidad, byte alto
+C 0x9098 DE por 2
+C 0x909C pasa DE a cinco cifras en texto
+C 0x909F las cifras del numero, desde los millares
+C 0x90A5 tras la S
+C 0x90A8 escribe C letras de (IY) con las del MSX
+L 0x90AC raya_de_fuga traza una raya de fuga, del horizonte hacia abajo
+C 0x90AC en que mitad esta
+C 0x90B2 en que octavo
+C 0x90B6 hacia abajo y a la izquierda: un punto de cada cuatro
+L 0x90B9 raya_de_fuga_2
+C 0x90BD hacia la izquierda y abajo: un punto de cada cuatro
+L 0x90C0 raya_de_fuga_3
+C 0x90C2 hacia arriba y a la izquierda: un punto de cada cuatro
+C 0x90C5 hacia la izquierda y arriba: un punto de cada cuatro
+L 0x90C8 raya_de_fuga_4
+C 0x90D0 hacia arriba y a la derecha: un punto de cada cuatro
+C 0x90D3 hacia la derecha y arriba: un punto de cada cuatro
+L 0x90D6 raya_de_fuga_5
+C 0x90D8 hacia la derecha y abajo: un punto de cada cuatro
+C 0x90DB hacia abajo y a la derecha: un punto de cada cuatro
+L 0x90DE rayas_de_fuga las rayas que salen del horizonte, a un lado y al otro
+C 0x90DE el punto del horizonte, X
+C 0x90E2 el punto del horizonte, Y
+C 0x90E6 cuenta o punto de trabajo, X
+C 0x90EA punto de trabajo, Y
+C 0x90EE el alabeo del jugador
+C 0x90F1 signo o angulo de trabajo
+C 0x90F5 a que distancia del centro cae la primera raya del suelo
+C 0x90F8 la separacion entre las rayas del suelo
+C 0x90FB entre 2
+C 0x90FD la mitad de esa separacion
+L 0x9100 raya_de_fuga_a_la_derecha
+C 0x9100 cuanto hay que moverse por el horizonte hasta la raya siguiente
+C 0x9103 cuenta o punto de trabajo, X
+C 0x9107 cuenta o punto de trabajo, X
+C 0x910C punto de trabajo, Y
+C 0x9110 punto de trabajo, Y
+C 0x9115 ya se ha salido
+C 0x911D cae en el panel
+C 0x9121 signo o angulo de trabajo
+C 0x9124 la separacion entre las rayas del suelo
+C 0x9127 cada una, mas abierta
+C 0x9128 signo o angulo de trabajo
+C 0x912B la tabla del seno, 256 entradas
+C 0x9130 por 2
+C 0x9138 signo o angulo de trabajo
+C 0x913B traza una raya de fuga, del horizonte hacia abajo
+C 0x9140 la separacion entre rayas, segun la altitud
+C 0x9143 la separacion entre las rayas del suelo
+C 0x9146 entre 2
+C 0x9148 la mitad de esa separacion
+L 0x914E las_de_la_izquierda
+C 0x914E el punto del horizonte, X
+C 0x9151 cuenta o punto de trabajo, X
+C 0x9154 el punto del horizonte, Y
+C 0x9157 punto de trabajo, Y
+C 0x915A el alabeo del jugador
+C 0x915D signo o angulo de trabajo
+C 0x9162 la separacion entre rayas, segun la altitud
+C 0x9165 a que distancia del centro cae la primera raya del suelo
+C 0x916A la separacion entre las rayas del suelo
+C 0x916D entre 2
+C 0x916F la mitad de esa separacion
+L 0x9172 raya_de_fuga_a_la_izquierda
+C 0x9172 cuanto hay que moverse por el horizonte hasta la raya siguiente
+C 0x9175 cuenta o punto de trabajo, X
+C 0x9178 sin acarreo, para restar
+C 0x917B cuenta o punto de trabajo, X
+C 0x9180 punto de trabajo, Y
+C 0x9183 sin acarreo, para restar
+C 0x9186 punto de trabajo, Y
+C 0x9190 cae en el panel
+C 0x9194 signo o angulo de trabajo
+C 0x9197 la separacion entre las rayas del suelo
+C 0x919A cada una, mas abierta
+C 0x919B signo o angulo de trabajo
+C 0x919E la tabla del seno, 256 entradas
+C 0x91A4 por 2
+C 0x91AB signo o angulo de trabajo
+C 0x91AE traza una raya de fuga, del horizonte hacia abajo
+C 0x91B3 la separacion entre rayas, segun la altitud
+C 0x91B6 la separacion entre las rayas del suelo
+C 0x91B9 entre 2
+C 0x91BB la mitad de esa separacion
+L 0x91C1 rayas_de_fuga_hechas
+L 0x91C3 paso_entre_rayas cuanto hay que moverse por el horizonte hasta la raya siguiente
+C 0x91C4 la separacion entre las rayas del suelo
+C 0x91C8 multiplica E por C; resultado en HL
+C 0x91CE el alabeo del jugador
+C 0x91D1 en que cuarto esta el alabeo
+C 0x91D5 en que octavo
+C 0x91D9 y en que mitad
+C 0x91DD cambia de signo HL
+L 0x91E4 paso_2
+C 0x91E4 cambia de signo HL
+L 0x91EC paso_3
+L 0x91F5 paso_4
+C 0x91F5 cambia de signo HL
+L 0x91FC paso_5
+C 0x9202 en el otro lado
+C 0x9204 los dos ejes, cambiados
+L 0x9208 paso_6
+L 0x920D paso_7
+C 0x9211 cambia de signo HL
+L 0x9219 paso_8
+L 0x921A paso_9
+C 0x921A lo mismo, en el otro eje
+C 0x921C la separacion entre las rayas del suelo
+C 0x9229 cambia de signo HL
+L 0x922F paso_10
+C 0x922F cambia de signo HL
+L 0x9234 paso_11
+L 0x923B paso_12
+L 0x923D pone_un_tornillo pone un tornillo del panel en la columna H, fila L
+C 0x923F por 8
+C 0x9245 tornillo
+C 0x9249 escribe C letras de (IY) con las del panel
+L 0x924C municion_en_el_visor escribe ARM y lo que queda del arma elegida
+C 0x924F en la pantalla de RAM, fila 12
+C 0x9255 16 bytes
+C 0x9257 el arma elegida: 0, canon; 1, misiles
+C 0x925A los misiles
+C 0x925D las balas que quedan
+C 0x9260 pasa HL a tres cifras en texto
+C 0x9263 las cifras del numero, desde las centenas
+C 0x9268 por ocho: la cifra de las centenas
+C 0x9269 por ocho: la de las decenas
+C 0x926A por ocho: la de las unidades
+C 0x9275 8 bytes
+C 0x9277 las cifras del numero, desde las decenas
+C 0x927C por 8
+C 0x9289 8 bytes
+C 0x928B las cifras del numero: las unidades
+C 0x9290 por 8
+C 0x929D 8 bytes
+L 0x92A0 misiles_en_el_visor
+C 0x92A0 las letras de la BIOS
+C 0x92A3 la M, de las letras del MSX
+C 0x92AD 8 bytes
+C 0x92AF los misiles que quedan
+C 0x92B2 por ocho
+C 0x92C5 8 bytes
+L 0x92C8 solo_se_ve_el_suelo sin horizonte y bajando: todo azul claro
+C 0x92C8 el cabeceo del jugador
+C 0x92CB subiendo, todo es cielo: se queda como esta
+C 0x92D1 lee un byte de la VRAM
+C 0x92D4 solo si era azul
+C 0x92D7 azul claro
+C 0x92D9 32 unidades por punto
+C 0x92DD rellena un rectangulo: A, con que; C, ancho; D, alto en caracteres
+C 0x92E0 cuatro lineas que separan el cielo del panel
+L 0x92E3 trama_del_panel llena el panel de trama
+C 0x92E6 236 caracteres
+L 0x92E8 trama_del_panel_2
+C 0x92EE escribe C letras de (IY) con las del panel
+L 0x92F4 cabeceo_visible el cabeceo, con un poco mas cuanto mas alto se vuela
+C 0x92F7 la altitud del jugador
+C 0x92FB un paso por cada 250 de altitud
+C 0x92FE divide HL:DE entre BC; cociente en DE, resto en HL
+C 0x9301 el cabeceo del jugador
+C 0x9308 no pasa de la vertical
+C 0x930E tope
+L 0x9310 apunta_el_cabeceo
+C 0x9310 el cabeceo con el que se dibuja el suelo
+L 0x9314 blanco_lejos
+C 0x9314 lo que abarca el radar, byte alto
+C 0x9317 hacia abajo alcanza menos
+C 0x931B hacia arriba, hasta 20.480
+L 0x9321 blanco_sin_datos
+C 0x9325 tres espacios: no se sabe
+C 0x932A escribe C letras de (IY) con las del panel
+C 0x9332 escribe C letras de (IY) con las del panel
+C 0x9339 dos espacios
+C 0x933E escribe C letras de (IY) con las del panel
+C 0x9341 cuatro espacios
+C 0x9346 escribe C letras de (IY) con las del panel
+C 0x9349 pasa al enemigo siguiente
+L 0x934D dibuja_un_piloto dibuja el marco de un piloto
+C 0x9354 copia a la VRAM sin que moleste la interrupcion
+C 0x935F copia a la VRAM sin que moleste la interrupcion
+L 0x9362 llena_medio_sprite dos tiras de ocho lineas: el cristal del piloto
+C 0x9362 todo encendido
+C 0x9364 ocho lineas: un caracter
+C 0x9368 rellena la VRAM sin que moleste la interrupcion
+C 0x9372 ocho lineas: un caracter
+C 0x9375 rellena la VRAM sin que moleste la interrupcion
+B 0x939E ===== COMO VUELA UN ENEMIGO =====
+L 0x939E avanza_el_enemigo mueve a un enemigo segun su rumbo, su cabeceo y su velocidad
+C 0x939E la tabla del coseno, 256 entradas
+C 0x93A1 su rumbo
+C 0x93A6 el coseno de su rumbo
+C 0x93A8 la tabla del coseno, 256 entradas
+C 0x93A9 la tabla del coseno, 256 entradas
+C 0x93AC su cabeceo
+C 0x93B1 el coseno de su cabeceo
+C 0x93B2 la tabla del coseno, 256 entradas
+C 0x93B4 multiplica E por C; resultado en HL
+C 0x93B7 su velocidad, byte bajo
+C 0x93BA su velocidad, byte alto
+C 0x93BD multiplica HL por BC; resultado en BC:DE
+C 0x93C0 divide BC entre ocho
+C 0x93C3 entre 2
+C 0x93C5 lo que avanza en X
+C 0x93CA del coseno al seno
+C 0x93CC multiplica E por C; resultado en HL
+C 0x93CF su velocidad, byte bajo
+C 0x93D2 su velocidad, byte alto
+C 0x93D5 multiplica HL por BC; resultado en BC:DE
+C 0x93D8 divide BC entre ocho
+C 0x93DB entre 2
+C 0x93DD lo que avanza en Y
+C 0x93E0 la tabla del seno, 256 entradas
+C 0x93E3 su cabeceo
+C 0x93E8 el seno de su cabeceo
+C 0x93E9 la tabla del seno, 256 entradas
+C 0x93EC su velocidad, byte bajo
+C 0x93EF su velocidad, byte alto
+C 0x93F2 multiplica HL por BC; resultado en BC:DE
+C 0x93F5 divide BC entre ocho
+C 0x93F8 lo que sube o baja
+C 0x93FB su X, byte bajo
+C 0x93FE su X, byte medio
+C 0x9401 lo que avanza en X
+C 0x9406 su rumbo
+C 0x9409 hacia que lado vuela en X
+C 0x940D en el otro cuarto
+C 0x9415 su X, byte alto
+L 0x941A avanza_en_x
+C 0x941D su X, byte alto
+L 0x9420 avanza_en_y
+C 0x9420 su X, byte bajo
+C 0x9423 su X, byte medio
+C 0x9426 su Y, byte bajo
+C 0x9429 su Y, byte medio
+C 0x942C lo que avanza en Y
+C 0x9431 su rumbo
+C 0x9434 hacia que lado vuela en Y
+C 0x943C su Y, byte alto
+L 0x9441 avanza_en_y_2
+C 0x9444 su Y, byte alto
+L 0x9447 cambia_la_altitud
+C 0x9447 su Y, byte bajo
+C 0x944A su Y, byte medio
+C 0x944D su altitud, byte bajo
+C 0x9450 su altitud, byte alto
+C 0x9453 lo que sube o baja
+C 0x9458 su cabeceo
+C 0x945B sube o baja
+C 0x9461 un enemigo toca el suelo: se para y arde
+L 0x9466 sube_el_enemigo
+C 0x9468 su altitud maxima, byte bajo
+C 0x946B su altitud maxima, byte alto
+L 0x9474 altitud_apuntada
+C 0x9474 su altitud, byte bajo
+C 0x9477 su altitud, byte alto
+L 0x947B donde_se_ve donde esta respecto al jugador, y en que punto de la pantalla
+C 0x947B su X, byte bajo
+C 0x947E su X, byte medio
+C 0x9481 la X del jugador
+C 0x9485 a cero
+C 0x9487 signo o angulo de trabajo
+C 0x948A sin acarreo, para restar
+C 0x948D la distancia en X, byte bajo
+C 0x9490 la distancia en X, byte alto
+C 0x9493 su Y, byte bajo
+C 0x9496 su Y, byte medio
+C 0x9499 la Y del jugador
+C 0x949D sin acarreo, para restar
+C 0x94A0 la distancia en Y, byte bajo
+C 0x94A3 la distancia en Y, byte alto
+C 0x94A6 su altitud, byte bajo
+C 0x94A9 su altitud, byte alto
+C 0x94AC la altitud del jugador
+C 0x94B0 sin acarreo, para restar
+C 0x94B3 la diferencia de altitud, byte bajo
+C 0x94B6 la diferencia de altitud, byte alto
+C 0x94B9 la distancia en X, byte bajo
+C 0x94BC la distancia en X, byte alto
+C 0x94C3 negativo
+C 0x94CA cambia de signo DE
+C 0x94CD la distancia en X, byte bajo
+C 0x94D0 la distancia en X, byte alto
+C 0x94D3 empieza en 128
+C 0x94D5 signo o angulo de trabajo
+L 0x94D8 distancia_en_y
+C 0x94D8 la distancia en Y, byte bajo
+C 0x94DB la distancia en Y, byte alto
+C 0x94DF negativo
+C 0x94E7 cambia de signo HL
+C 0x94EA otro cuarto de vuelta
+C 0x94EC la distancia en Y, byte bajo
+C 0x94EF la distancia en Y, byte alto
+L 0x94F3 distancia_en_y_2
+C 0x94F5 por 2
+L 0x94F9 que_lado_es_mayor
+C 0x94FC sin acarreo, para restar
+C 0x9503 el arcotangente, restado de 90 grados
+L 0x9508 angulo_2
+C 0x9508 el arcotangente
+L 0x950B direccion_del_enemigo
+C 0x950C signo o angulo de trabajo
+C 0x9513 al otro lado
+L 0x9515 direccion_apuntada
+C 0x9515 en que direccion esta
+C 0x9518 por 2
+C 0x9519 mejor con el seno o con el coseno
+C 0x9521 la tabla del seno, 256 entradas
+C 0x9524 la distancia en Y, byte bajo
+C 0x9527 la distancia en Y, byte alto
+L 0x952C con_el_coseno
+C 0x952C la tabla del coseno, 256 entradas
+C 0x952F la distancia en X, byte bajo
+C 0x9532 la distancia en X, byte alto
+L 0x9535 distancia_al_enemigo
+C 0x9536 en que direccion esta
+C 0x953F 65.536 entre el coseno
+C 0x9545 divide HL:DE entre BC; cociente en DE, resto en HL
+C 0x954A multiplica HL por BC; resultado en BC:DE
+C 0x9552 la diferencia de altitud, byte bajo
+C 0x9555 la diferencia de altitud, byte alto
+C 0x955C cambia de signo HL
+C 0x955F la diferencia de altitud, byte bajo
+C 0x9562 la diferencia de altitud, byte alto
+C 0x9565 por debajo del jugador
+L 0x9567 altura_del_enemigo
+C 0x9568 a que distancia esta, byte bajo
+C 0x956B a que distancia esta, byte alto
+L 0x9572 altura_del_enemigo_2
+C 0x9574 sin acarreo, para restar
+C 0x957B el arcotangente
+L 0x9580 altura_del_enemigo_3
+C 0x9580 el arcotangente, restado de 90 grados
+L 0x9583 cabe_en_la_pantalla
+C 0x9583 a que altura sobre el horizonte esta
+C 0x9586 a que distancia esta, byte alto
+C 0x9589 demasiado lejos
+C 0x958B el motivo numero 1, que luego no mira nadie
+C 0x9592 en que direccion esta
+C 0x9596 el rumbo del jugador, en vueltas de 256
+C 0x959C esta detras
+C 0x959E a que altura sobre el horizonte esta
+C 0x95A2 el cabeceo del jugador
+L 0x95AA va_boca_abajo
+L 0x95AB va_boca_abajo_2
+C 0x95AB el jugador va derecho
+C 0x95AF el jugador va derecho
+C 0x95B5 cambia de signo
+C 0x95B8 en que direccion esta
+C 0x95BD cambia de signo
+C 0x95BF en que direccion esta
+L 0x95C3 angulo_en_la_pantalla
+C 0x95C3 cuanto se aparta del centro, en altura
+C 0x95C6 en que direccion esta
+C 0x95C9 el rumbo del jugador, en vueltas de 256
+C 0x95CD cuanto se aparta del centro, a los lados
+C 0x95D2 el coseno del alabeo
+C 0x95D8 cambia de signo
+C 0x95DD el motivo 2: se sale por un lado
+C 0x95E4 multiplica E por C; resultado en HL
+L 0x95EA a_la_derecha
+C 0x95ED el motivo 3: por el otro
+C 0x95F4 multiplica E por C; resultado en HL
+L 0x95FB gira_con_el_alabeo
+C 0x95FB el alabeo del jugador
+C 0x9604 cambia de signo BC
+L 0x9607 gira_con_el_alabeo_2
+C 0x9608 punto de trabajo, Y
+C 0x960C cuenta o punto de trabajo, X
+C 0x9610 el seno del alabeo
+C 0x9614 cuanto se aparta del centro, en altura
+C 0x961B cambia de signo
+C 0x9620 multiplica E por C; resultado en HL
+L 0x9629 gira_con_el_alabeo_3
+C 0x962C multiplica E por C; resultado en HL
+L 0x9630 gira_con_el_alabeo_4
+C 0x9630 el alabeo del jugador
+C 0x9637 cambia de signo BC
+L 0x963A columna_del_enemigo
+C 0x963C la columna del centro
+C 0x9642 el motivo 4: la columna no cabe
+C 0x964A el seno del alabeo
+C 0x964E cuanto se aparta del centro, a los lados
+C 0x9655 cambia de signo
+C 0x9658 por 2
+C 0x965A multiplica E por C; resultado en HL
+L 0x9663 linea_2
+C 0x9664 por 2
+C 0x9666 multiplica E por C; resultado en HL
+L 0x966A linea_3
+C 0x966A el alabeo del jugador
+C 0x9671 cambia de signo BC
+L 0x9674 linea_4
+C 0x9675 el coseno del alabeo
+C 0x9679 cuanto se aparta del centro, en altura
+C 0x9680 cambia de signo
+C 0x9683 por 2
+C 0x9685 multiplica E por C; resultado en HL
+L 0x968E linea_5
+C 0x968F por 2
+C 0x9691 multiplica E por C; resultado en HL
+L 0x9695 linea_6
+C 0x9695 el alabeo del jugador
+C 0x969E cambia de signo BC
+L 0x96A1 linea_del_enemigo
+C 0x96A3 la linea del centro
+C 0x96A8 cae en el panel
+C 0x96AB sin acarreo, para restar
+C 0x96B0 el motivo 5
+C 0x96B8 la mira: linea
+C 0x96BB que sprite usa
+C 0x96C5 el alabeo del jugador
+C 0x96C8 cambia de signo
+C 0x96CC que sprite usa
+C 0x96D1 la mira: color
+C 0x96D6 en blanco viene de espaldas
+C 0x96D8 la mira: color
+C 0x96D9 su alabeo: 12h y EEh, girando
+C 0x96DC su X, byte alto
+C 0x96E2 cambia de signo
+C 0x96E4 su X, byte alto
+L 0x96E8 elige_la_postura
+L 0x96EC elige_la_postura_2
+C 0x96EC ocho inclinaciones, de 32 en 32
+L 0x96F4 de_frente_o_de_perfil
+C 0x96F4 el cabeceo del jugador
+C 0x96F7 a que altura sobre el horizonte esta
+C 0x96FB mas o menos a la misma altura
+C 0x96FF ¿negativo?
+C 0x9707 su X, byte alto
+L 0x970F esta_mas_bajo
+C 0x970F su X, byte alto
+L 0x9717 otra_postura
+L 0x971D mas_alto_y_se_aleja
+L 0x9721 dibuja_al_enemigo
+C 0x9721 elige el dibujo por la distancia y lo sube
+C 0x9724 la cuenta de su explosion
+C 0x9727 esta ardiendo
+C 0x9728 le quita puntos al azar: se esta deshaciendo
+L 0x972D no_se_ve
+C 0x972D quita el dibujo grande, si era de este
+C 0x9730 la mira: linea
+C 0x9733 que sprite usa
+C 0x9739 fuera de la pantalla
+C 0x973B la mira: linea
+L 0x973D saca_un_enemigo saca un enemigo nuevo, a lo lejos
+C 0x973D aguanta ocho impactos
+C 0x9740 su alabeo: 12h y EEh, girando
+C 0x9743 su cabeceo
+C 0x9746 la cuenta de su explosion
+C 0x9749 los impactos que aguanta
+C 0x974C la X del jugador
+C 0x974F 5.120 mas alla
+C 0x9753 su X, byte bajo
+C 0x9756 su X, byte medio
+C 0x9759 un numero al azar
+C 0x975D altitud al azar, hasta 1.785
+C 0x975F multiplica E por C; resultado en HL
+C 0x9762 su altitud, byte bajo
+C 0x9765 su altitud, byte alto
+C 0x9768 la Y del jugador
+C 0x976B que sprite usa
+C 0x976E cada uno, a un lado
+C 0x9770 por 4
+C 0x9774 su Y, byte bajo
+C 0x9777 su Y, byte medio
+C 0x977A un numero al azar
+C 0x977E entre 256 y 511 de velocidad
+C 0x9780 su velocidad, byte bajo
+C 0x9783 su velocidad, byte alto
+C 0x9786 de frente al jugador
+C 0x9788 su rumbo
+C 0x978B el nivel, menos uno
+C 0x978E por 2
+C 0x9795 el que toca
+C 0x9797 su altitud maxima, byte bajo
+C 0x979C su altitud maxima, byte alto
+C 0x97A2 el que toca
+C 0x97A4 su velocidad maxima, byte bajo
+C 0x97A9 su velocidad maxima, byte alto
+C 0x97AC que sprite usa
+C 0x97B1 la mira: color
+C 0x97B4 en gris
+C 0x97B7 la mira: color
+C 0x97B8 la X del jugador
+L 0x97BC enemigo_al_suelo un enemigo toca el suelo: se para y arde
+C 0x97BC la cuenta de su explosion
+C 0x97C0 su velocidad, byte bajo
+C 0x97C4 su velocidad, byte alto
+C 0x97C8 su altitud, byte bajo
+C 0x97CC su altitud, byte alto
+C 0x97D0 en rojo
+C 0x97D2 que sprite usa
+C 0x97D7 la mira: color
+C 0x97DB la mira: color
+L 0x97DD enemigo_ardiendo cuenta la explosion; al acabar sale otro, o se pasa de nivel
+C 0x97DD la cuenta de su explosion
+C 0x97E1 la cuenta de su explosion
+C 0x97E5 los aviones que faltan por derribar
+C 0x97EB diez puntos por misil y uno por cada treinta balas
+C 0x97EE el nivel, menos uno
+C 0x97F1 en el nivel 10 se queda
+C 0x97F3 prepara el nivel y empieza
+C 0x97F7 el nivel, menos uno
+C 0x97FA prepara el nivel y empieza
+L 0x97FD sale_otro_enemigo
+C 0x97FD los aviones que faltan por derribar
+C 0x9800 saca un enemigo nuevo, a lo lejos
+C 0x9803 la X del jugador
+C 0x9806 21.248 mas alla
+C 0x980A su X, byte bajo
+C 0x980D su X, byte medio
+B 0x9811 ===== COMO PIENSA UN ENEMIGO =====
+L 0x9811 piensa_el_enemigo decide que hace, mas veces cuanto mas alto es el nivel
+C 0x9811 mira si el enemigo esta encima y apuntando
+C 0x9814 una decision: arde, o maniobra
+C 0x9817 el nivel, menos uno
+C 0x981A desde el nivel 4, dos veces
+C 0x981C una decision: arde, o maniobra
+C 0x981F el nivel, menos uno
+C 0x9822 desde el nivel 6, tres
+C 0x9824 una decision: arde, o maniobra
+C 0x9827 el nivel, menos uno
+C 0x982A desde el nivel 9
+C 0x982D un numero al azar
+C 0x9830 una cuarta, una vuelta de cada cuatro
+C 0x9832 una decision: arde, o maniobra
+L 0x9836 una_decision una decision: arde, o maniobra
+C 0x9836 la cuenta de su explosion
+C 0x9839 esta ardiendo
+C 0x983A cuenta la explosion; al acabar sale otro, o se pasa de nivel
+C 0x983D desde el nivel 4, a veces hace un quiebro
+L 0x9840 persigue_al_jugador
+C 0x9840 los impactos que aguanta
+C 0x9843 por debajo de cero: tocado
+C 0x9847 la mira: color
+C 0x984A en rojo
+C 0x984E que sprite usa
+C 0x9852 la mira: color
+C 0x9853 su cabeceo
+C 0x9856 ya cae en picado
+C 0x985A su cabeceo
+L 0x985E persigue_al_jugador_2
+C 0x985E la cuenta de vueltas
+C 0x9861 una vuelta de cada cuatro
+L 0x986A busca_el_rumbo
+C 0x986A en que direccion esta
+C 0x986D el rumbo que lleva hasta el jugador
+C 0x986F su rumbo
+C 0x9876 derecho
+L 0x987B gira_hacia_el_jugador
+C 0x9880 inclinado a un lado
+L 0x9886 gira_al_otro_lado
+C 0x9887 inclinado al otro
+L 0x988B rumbo_nuevo
+C 0x988C su rumbo
+L 0x9890 busca_la_altura
+C 0x9890 a que altura sobre el horizonte esta
+C 0x9893 cambia de signo
+C 0x9895 su cabeceo
+L 0x98A3 levanta_el_morro
+L 0x98A4 cabeceo_nuevo
+C 0x98A5 su cabeceo
+L 0x98A8 y_la_velocidad
+C 0x98A8 el enemigo ajusta su velocidad
+L 0x98AB le_tiene_a_tiro mira si el enemigo esta encima y apuntando
+C 0x98AB a que distancia esta, byte alto
+C 0x98AE a menos de 512
+C 0x98B1 en que direccion esta
+C 0x98B6 su rumbo
+C 0x98B9 justo hacia el jugador
+C 0x98BB a que altura sobre el horizonte esta
+C 0x98BE cambia de signo
+C 0x98C0 su cabeceo
+C 0x98C5 y a la misma altura
+C 0x98C8 los impactos que aguanta el jugador; con el bit 7, derribado
+C 0x98CB los impactos que aguanta el jugador; con el bit 7, derribado
+C 0x98CC el ruido de un impacto
+C 0x98CE hace sonar el efecto A, de 0 a 4
+C 0x98D1 un RET: hueco que quedo sin usar
+L 0x98D4 postura_segun_la_distancia elige el dibujo por la distancia y lo sube
+C 0x98D4 0, un solo MSX; 1 o 2, que jugador es este
+C 0x98D7 un solo MSX
+C 0x98DA el saludo que llega del otro MSX
+C 0x98DD el otro MSX no contesta
+L 0x98E0 postura_segun_la_distancia_2
+C 0x98E0 a que distancia esta, byte alto
+C 0x98E3 a mas de 8.192 es un punto
+C 0x98E7 quita el dibujo grande, si era de este
+L 0x98EF postura_2
+C 0x98EF 32 bytes por dibujo
+C 0x98F2 multiplica HL por BC; resultado en BC:DE
+C 0x98F5 sus dibujos, byte bajo
+C 0x98F8 sus dibujos, byte alto
+C 0x98FC ¿es cero?
+C 0x98FE su altitud, byte bajo
+C 0x9903 su altitud, byte alto
+L 0x9908 postura_3
+C 0x9908 a que distancia esta, byte alto
+C 0x990B a menos de 256, en grande
+L 0x990F postura_4
+C 0x990F quita el dibujo grande, si era de este
+C 0x9912 a que distancia esta, byte alto
+C 0x9915 a mas de 2.560, el dibujo mas pequeno
+C 0x9919 el otro juego de dibujos
+L 0x991D sube_la_postura
+C 0x991E su hueco entre los sprites
+C 0x9920 que sprite usa
+C 0x9923 multiplica E por C; resultado en HL
+C 0x992D 32 bytes
+C 0x9930 copia a la VRAM sin que moleste la interrupcion
+C 0x9933 que sprite usa
+C 0x9938 la mira: linea
+C 0x993D lo que pisa el panel
+L 0x994D recorta_la_postura
+C 0x994F escribe un byte en la VRAM
+L 0x995C recorta_la_postura_2
+C 0x995E escribe un byte en la VRAM
+L 0x9965 postura_lista
+L 0x9967 deshace_el_dibujo le quita puntos al azar: se esta deshaciendo
+C 0x9967 que sprite usa
+C 0x996C por 8
+C 0x9973 sus 32 bytes
+L 0x9975 deshace_el_dibujo_2
+C 0x9975 lee un byte de la VRAM
+C 0x9979 un numero al azar
+C 0x997C solo se queda los que coinciden con el azar
+C 0x997D escribe un byte en la VRAM
+L 0x9984 cambia_la_velocidad el enemigo ajusta su velocidad
+C 0x9984 su velocidad, byte bajo
+C 0x9987 su velocidad, byte alto
+C 0x998A a que distancia esta, byte alto
+C 0x998D lejos vuela a 450
+C 0x9991 450
+L 0x9994 cambia_la_velocidad_2
+C 0x9999 es justo la que lleva
+L 0x99A2 cerca_del_jugador
+C 0x99A2 la velocidad del jugador
+C 0x99A5 32 mas que el jugador
+C 0x99A9 su rumbo
+C 0x99AE en que direccion esta
+C 0x99B6 sin acarreo, para restar
+L 0x99BC acelera_el_enemigo
+C 0x99BC de cinco en cinco
+C 0x99C1 su velocidad maxima, byte bajo
+C 0x99C4 su velocidad maxima, byte alto
+C 0x99CB su velocidad, byte bajo
+C 0x99CE su velocidad, byte alto
+L 0x99D2 frena_el_enemigo
+C 0x99D6 una cincuentava parte
+C 0x99D9 divide HL:DE entre BC; cociente en DE, resto en HL
+C 0x99DD sin acarreo, para restar
+C 0x99E1 nunca por debajo de 224
+C 0x99E8 su velocidad, byte bajo
+C 0x99EB su velocidad, byte alto
+B 0x99EF ===== LA PANTALLA GRANDE DEL RADAR =====
+L 0x99EF enemigo_en_el_radar dibuja un enemigo en la pantalla del radar
+C 0x99EF en que direccion esta
+C 0x99F2 el rumbo del jugador, en vueltas de 256
+C 0x99F6 cambia de signo
+C 0x99FA entre 2
+C 0x99FC fuera del cono
+C 0x9A05 la altitud del jugador
+C 0x9A08 su altitud, byte bajo
+C 0x9A0B su altitud, byte alto
+C 0x9A10 lo que abarca el radar: 006Eh, hacia abajo; 01D6h, hacia arriba
+C 0x9A19 un punto por cada 13 de altitud
+C 0x9A1C divide HL:DE entre BC; cociente en DE, resto en HL
+C 0x9A24 fuera de la pantalla
+C 0x9A2C cuatro puntos en columna
+C 0x9A30 tres columnas de ancho
+C 0x9A31 cuatro puntos en columna
+C 0x9A36 cuatro puntos en columna
+L 0x9A39 cruz_del_radar dibuja la cruz, mas arriba o mas abajo segun el modo
+C 0x9A39 lo que abarca el radar: 006Eh, hacia abajo; 01D6h, hacia arriba
+C 0x9A3C hacia abajo
+L 0x9A46 cruz_del_radar_2
+L 0x9A49 cruz_del_radar_3
+C 0x9A49 siete puntos
+C 0x9A4B escribe un byte en la VRAM
+C 0x9A4E lo que abarca el radar: 006Eh, hacia abajo; 01D6h, hacia arriba
+L 0x9A5B cruz_del_radar_4
+L 0x9A5E cruz_del_radar_5
+C 0x9A61 y siete de alto
+L 0x9A63 cruz_del_radar_6
+C 0x9A65 la linea y la columna, que se pierden al pintar
+C 0x9A66 enciende un punto en la VRAM, sin pasar por la RAM
+C 0x9A6C una linea mas abajo
+L 0x9A72 pinta_el_radar borra el radar y pone a los enemigos
+C 0x9A7B rellena un rectangulo: A, con que; C, ancho; D, alto en caracteres
+C 0x9A7E dibuja la cruz, mas arriba o mas abajo segun el modo
+C 0x9A81 la ficha del primer enemigo
+C 0x9A85 dibuja un enemigo en la pantalla del radar
+C 0x9A88 0, un solo MSX; 1 o 2, que jugador es este
+C 0x9A8B un solo MSX
+C 0x9A8C suena cuando el otro MSX nos alcanza
+C 0x9A8F el nivel, menos uno
+C 0x9A92 el segundo, desde el nivel 2
+C 0x9A95 la ficha del segundo enemigo
+C 0x9A99 dibuja un enemigo en la pantalla del radar
+C 0x9A9C el nivel, menos uno
+C 0x9A9F el tercero, desde el nivel 6
+C 0x9AA2 la ficha del tercer enemigo
+C 0x9AA6 dibuja un enemigo en la pantalla del radar
+L 0x9AA9 cuatro_puntos cuatro puntos en columna
+C 0x9AA9 enciende un punto en la VRAM, sin pasar por la RAM
+C 0x9AAD enciende un punto en la VRAM, sin pasar por la RAM
+C 0x9AB1 enciende un punto en la VRAM, sin pasar por la RAM
+C 0x9AB5 enciende un punto en la VRAM, sin pasar por la RAM
+B 0x9AB8 ===== EL ENEMIGO EN GRANDE =====
+L 0x9AB8 dibuja_en_grande
+C 0x9AB8 solo cabe un enemigo en grande
+C 0x9ABB donde esta su sprite
+C 0x9ABE copia el dibujo grande que toca
+C 0x9AC1 ocho puntos arriba y ocho a la izquierda
+C 0x9AC4 corre el dibujo si se sale por la izquierda
+C 0x9AC7 sube el dibujo si se sale por arriba
+C 0x9ACA quita lo que pisa el panel
+C 0x9ACD sube los cuatro sprites del grande
+C 0x9AD0 coloca los cuatro sprites
+L 0x9AD3 copia_el_grande copia el dibujo grande que toca
+C 0x9AD4 los dibujos grandes del enemigo cercano
+C 0x9AD7 cuatro veces mas grande
+C 0x9ADB 128 bytes
+C 0x9ADE el dibujo grande, ya corrido
+C 0x9AE1 128 bytes
+C 0x9AE3 el dibujo grande, ya corrido
+L 0x9AE9 centra_el_grande ocho puntos arriba y ocho a la izquierda
+C 0x9AF2 la linea, ocho menos
+C 0x9AF8 la columna, ocho menos
+L 0x9AFC recorta_por_la_izquierda corre el dibujo si se sale por la izquierda
+C 0x9AFC cabe entero
+C 0x9AFF cambia de signo BC
+L 0x9B06 corre_un_punto
+C 0x9B08 la mitad de arriba
+L 0x9B0A corre_un_punto_2
+C 0x9B0A el dibujo grande: abajo a la derecha
+C 0x9B0E el dibujo grande: abajo a la izquierda
+C 0x9B12 el dibujo grande: arriba a la derecha
+C 0x9B16 el dibujo grande: arriba a la izquierda
+C 0x9B1E la siguiente
+C 0x9B20 la mitad de abajo
+L 0x9B22 corre_un_punto_3
+C 0x9B22 el dibujo grande: abajo a la derecha
+C 0x9B26 el dibujo grande: abajo a la izquierda
+C 0x9B2A el dibujo grande: arriba a la derecha
+C 0x9B2E el dibujo grande: arriba a la izquierda
+L 0x9B41 recorta_por_arriba sube el dibujo si se sale por arriba
+C 0x9B41 cabe entero
+C 0x9B49 cambia de signo DE
+C 0x9B52 las lineas que quedan
+C 0x9B57 copia B lineas de los cuatro cuartos
+C 0x9B62 copia B lineas de los cuatro cuartos
+C 0x9B69 la siguiente
+C 0x9B6D copia B lineas de los cuatro cuartos
+C 0x9B71 a cero
+L 0x9B73 borra_lo_que_sobra
+C 0x9B73 el dibujo grande: arriba a la izquierda
+C 0x9B76 el dibujo grande: arriba a la derecha
+C 0x9B79 el dibujo grande: abajo a la izquierda
+C 0x9B7C el dibujo grande: abajo a la derecha
+L 0x9B8C copia_lineas copia B lineas de los cuatro cuartos
+C 0x9B8C el dibujo grande: arriba a la izquierda
+C 0x9B8F el dibujo grande: arriba a la izquierda
+C 0x9B92 el dibujo grande: arriba a la derecha
+C 0x9B95 el dibujo grande: arriba a la derecha
+C 0x9B98 el dibujo grande: abajo a la izquierda
+C 0x9B9B el dibujo grande: abajo a la izquierda
+C 0x9B9E el dibujo grande: abajo a la derecha
+C 0x9BA1 el dibujo grande: abajo a la derecha
+L 0x9BAB recorta_por_abajo quita lo que pisa el panel
+C 0x9BAB la linea 92
+C 0x9BAF cambia de signo
+C 0x9BB5 a cero
+L 0x9BB7 recorta_por_abajo_2
+C 0x9BB7 el dibujo grande: fuera lo que pisa el panel
+C 0x9BBA el dibujo grande: fuera lo que pisa el panel
+C 0x9BBD el dibujo grande: fuera lo que pisa el panel
+C 0x9BC0 el dibujo grande: fuera lo que pisa el panel
+L 0x9BCB sube_el_grande sube los cuatro sprites del grande
+C 0x9BCD el dibujo grande, ya corrido
+C 0x9BD6 copia a la VRAM sin que moleste la interrupcion
+L 0x9BDC coloca_el_grande coloca los cuatro sprites
+C 0x9BDE el enemigo grande: primer cuarto
+C 0x9BE1 16 lineas mas abajo
+C 0x9BE5 el enemigo grande: segundo cuarto
+C 0x9BE8 16 columnas mas alla
+C 0x9BEF el enemigo grande: ultimo cuarto
+C 0x9BF3 el enemigo grande: tercer cuarto
+L 0x9BF9 no_cabe_a_la_derecha
+C 0x9BFC el enemigo grande: tercer cuarto
+C 0x9BFF el enemigo grande: ultimo cuarto
+L 0x9C02 quita_el_pequeno
+C 0x9C02 la mira: linea
+C 0x9C05 que sprite usa
+C 0x9C0B fuera de la pantalla
+C 0x9C0D la mira: linea
+L 0x9C0F quita_el_grande quita el dibujo grande, si era de este
+C 0x9C0F que enemigo se dibuja en grande
+C 0x9C12 que sprite usa
+C 0x9C17 fuera de la pantalla
+C 0x9C19 el enemigo grande: primer cuarto
+C 0x9C1C el enemigo grande: primer cuarto
+C 0x9C1D el enemigo grande: segundo cuarto
+C 0x9C20 el enemigo grande: segundo cuarto
+C 0x9C21 el enemigo grande: tercer cuarto
+C 0x9C24 el enemigo grande: tercer cuarto
+C 0x9C25 el enemigo grande: ultimo cuarto
+C 0x9C28 el enemigo grande: ultimo cuarto
+L 0x9C2B sprite_del_enemigo donde esta su sprite
+C 0x9C2B que sprite usa
+C 0x9C2E que enemigo se dibuja en grande
+C 0x9C32 la mira: linea
+C 0x9C39 la mira: linea
+L 0x9C3F pinta_los_destellos pone los destellos del canon sobre los enemigos
+C 0x9C3F 0, un solo MSX; 1 o 2, que jugador es este
+C 0x9C42 el otro jugador no dispara
+C 0x9C46 el otro jugador dispara su canon
+C 0x9C49 no dispara
+L 0x9C4D pinta_los_destellos_2
+C 0x9C4D los destellos del primer enemigo
+C 0x9C50 el sprite del primer enemigo: linea y columna
+C 0x9C53 la ficha del primer enemigo
+C 0x9C57 destellos sobre el que viene de frente y cerca
+C 0x9C5A los destellos del segundo enemigo
+C 0x9C5D el sprite del segundo enemigo: linea y columna
+C 0x9C60 la ficha del segundo enemigo
+C 0x9C64 destellos sobre el que viene de frente y cerca
+C 0x9C67 los destellos del tercer enemigo
+C 0x9C6A el sprite del tercer enemigo: linea y columna
+C 0x9C6D la ficha del tercer enemigo
+C 0x9C71 destellos sobre el que viene de frente y cerca
+L 0x9C74 destellos_de_un_enemigo destellos sobre el que viene de frente y cerca
+C 0x9C79 tocado: se queda en rojo
+C 0x9C7B gris si viene de frente, blanco si va de espaldas
+C 0x9C7E sin acarreo, para restar
+C 0x9C81 fuera de la pantalla
+C 0x9C84 a que distancia esta, byte alto
+C 0x9C87 a mas de 1.536
+C 0x9C8C los impactos que aguanta
+C 0x9C8F tocado
+C 0x9C94 en que direccion esta
+C 0x9C97 hacia donde mira
+C 0x9C99 su rumbo
+C 0x9C9C viene de frente
+C 0x9CA2 muy abajo
+L 0x9CAA tiembla un punto al azar en cada direccion
+C 0x9CAA un numero al azar
+C 0x9CAD una de cada dos veces
+C 0x9CB1 a un lado o al otro
+L 0x9CB9 tiembla_2
+L 0x9CBA tiembla_3
+C 0x9CBA una de cada dos veces
+C 0x9CBE a un lado o al otro
+L 0x9CC6 tiembla_4
+L 0x9CC7 apunta_los_destellos
+C 0x9CCA la linea
+C 0x9CCD y la columna
+L 0x9CCF maniobra_de_evasion desde el nivel 4, a veces hace un quiebro
+C 0x9CCF el nivel, menos uno
+C 0x9CD2 hasta el nivel 3, solo persigue
+C 0x9CD7 un numero al azar
+C 0x9CDA una vez de cada 128, sube
+C 0x9CE2 su altitud, byte bajo
+C 0x9CE5 su altitud, byte alto
+C 0x9CE8 por debajo de 406 no baja
+C 0x9CF0 su cabeceo
+C 0x9CF3 baja el morro
+L 0x9CF8 sube_el_morro
+C 0x9CF8 su cabeceo
+C 0x9CFB lo sube
+L 0x9CFD cabeceo_de_evasion
+C 0x9CFD su cabeceo
+L 0x9D01 evasion_de_lado
+C 0x9D01 a un lado, al otro, o nada
+C 0x9D09 su rumbo
+C 0x9D0C un volantazo
+L 0x9D11 evasion_al_otro_lado
+C 0x9D11 su rumbo
+L 0x9D16 rumbo_de_evasion
+C 0x9D16 su rumbo
+B 0x9D1A ===== LOS MISILES DEL ENEMIGO =====
+L 0x9D1A lanzan_un_misil a veces, uno de los enemigos lanza un misil
+C 0x9D1A 0, un solo MSX; 1 o 2, que jugador es este
+C 0x9D1D con dos MSX lo lanza el otro jugador
+C 0x9D1F un numero al azar
+C 0x9D22 tres de cada 256
+C 0x9D25 la ficha del primer enemigo
+C 0x9D29 lanza un misil, si puede
+C 0x9D2C el nivel, menos uno
+C 0x9D2F el segundo, desde el nivel 2
+C 0x9D32 la ficha del segundo enemigo
+C 0x9D36 lanza un misil, si puede
+C 0x9D39 el nivel, menos uno
+C 0x9D3C el tercero, desde el nivel 6
+C 0x9D3F la ficha del tercer enemigo
+C 0x9D43 lanza un misil, si puede
+L 0x9D46 lanza_el_suyo lanza un misil, si puede
+C 0x9D46 lo que falta para que llegue el misil enemigo
+C 0x9D49 ya viene uno
+C 0x9D4B en que direccion esta
+C 0x9D50 su rumbo
+C 0x9D53 solo si viene de frente
+C 0x9D56 a que distancia esta, byte bajo
+C 0x9D59 a que distancia esta, byte alto
+C 0x9D5C por dieciseis
+C 0x9D5F multiplica HL por BC; resultado en BC:DE
+C 0x9D64 el rumbo del jugador, en vueltas de 256
+C 0x9D67 su rumbo
+C 0x9D6C 1.000, la velocidad del misil
+C 0x9D6F la velocidad del jugador
+L 0x9D7B misil_por_detras
+C 0x9D7B sin acarreo, para restar
+L 0x9D7E cuanto_tarda
+C 0x9D82 divide HL:DE entre BC; cociente en DE, resto en HL
+C 0x9D89 demasiado cerca
+C 0x9D8C demasiado lejos
+C 0x9D8F lo que falta para que llegue el misil enemigo
+C 0x9D92 el nivel, menos uno
+C 0x9D96 un 4 % mas por nivel
+C 0x9D98 multiplica E por C; resultado en HL
+C 0x9D9C y un 12 % de partida
+C 0x9D9E la probabilidad de que acierte el misil enemigo
+C 0x9DA1 la probabilidad que queda tras las maniobras
+C 0x9DA4 el enemigo que ha lanzado el misil
+L 0x9DA9 llega_el_misil_enemigo lo que hace el misil enemigo mientras llega
+C 0x9DA9 lo que falta para que llegue el misil enemigo
+C 0x9DAC no viene ninguno
+C 0x9DAF lo que falta para que llegue el misil enemigo
+C 0x9DB2 ha llegado
+C 0x9DBB ya se ve de cerca
+C 0x9DBD el misil enemigo pasa a verse de cerca
+C 0x9DC0 el enemigo que ha lanzado el misil
+C 0x9DC4 la mira: linea
+C 0x9DC7 que sprite usa
+C 0x9DCD la mira: linea
+C 0x9DD0 el misil enemigo: linea y columna
+C 0x9DD4 por debajo del cristal
+L 0x9DE1 misil_a_la_vista
+C 0x9DE1 un punto al azar en cada direccion
+L 0x9DE4 lo_esquiva
+C 0x9DE4 el alabeo del jugador
+C 0x9DE7 con el avion inclinado 45 grados o mas
+C 0x9DE9 no basta
+C 0x9DEC la probabilidad que queda tras las maniobras
+C 0x9DEF la probabilidad de que acierte el misil enemigo
+C 0x9DF3 sin contramedidas, inclinarse no sirve
+C 0x9DF5 con ellas, baja dos puntos por vuelta
+C 0x9DF8 la probabilidad que queda tras las maniobras
+L 0x9DFC misil_perdido
+C 0x9E02 32 bytes
+C 0x9E05 copia a la VRAM sin que moleste la interrupcion
+C 0x9E08 el misil enemigo: linea y columna
+C 0x9E0B fuera de la pantalla
+C 0x9E0D el misil enemigo: linea y columna
+C 0x9E0E devuelve el color y los nombres
+C 0x9E11 cuatro lineas que separan el cielo del panel
+L 0x9E14 misil_en_el_blanco
+C 0x9E14 la explosion
+C 0x9E16 hace sonar el efecto A, de 0 a 4
+C 0x9E19 un numero al azar
+C 0x9E1C la probabilidad que queda tras las maniobras
+C 0x9E20 la suerte: si sale menos, derribado
+C 0x9E24 enciende la pantalla un momento
+C 0x9E27 el piloto ECM, otra vez en blanco
+C 0x9E29 el piloto ECM: color
+C 0x9E2C la explosion
+C 0x9E2E hace sonar el efecto A, de 0 a 4
+C 0x9E31 un RET: hueco que quedo sin usar
+L 0x9E34 misil_de_cerca el misil enemigo pasa a verse de cerca
+C 0x9E34 el sprite del misil
+C 0x9E3A 32 bytes
+C 0x9E3D copia a la VRAM sin que moleste la interrupcion
+L 0x9E40 solo_uno_en_grande solo cabe un enemigo en grande
+C 0x9E40 el enemigo grande: primer cuarto
+C 0x9E43 no hay ninguno
+C 0x9E46 que enemigo se dibuja en grande
+C 0x9E49 que sprite usa
+C 0x9E4D este, en pequeno
+C 0x9E4E sus dibujos, byte bajo
+C 0x9E51 sus dibujos, byte alto
+L 0x9E57 el_otro_no_dispara
+C 0x9E57 fuera de la pantalla
+C 0x9E59 los destellos del primer enemigo
+C 0x9E5C el sprite del primer enemigo: color
+L 0x9E5F color_del_enemigo gris si viene de frente, blanco si va de espaldas
+C 0x9E5F en que direccion esta
+C 0x9E64 su rumbo
+C 0x9E67 ¿negativo?
+C 0x9E6B gris
+L 0x9E6F de_espaldas
+L 0x9E71 apunta_el_color
+L 0x9E73 el_otro_nos_da suena cuando el otro MSX nos alcanza
+C 0x9E73 el otro nos ha alcanzado con el canon
+C 0x9E76 nos ha dado
+C 0x9E79 el ruido de un impacto
+C 0x9E7B hace sonar el efecto A, de 0 a 4
+L 0x9E7F fogonazo enciende la pantalla un momento
+C 0x9E7F 0, un solo MSX; 1 o 2, que jugador es este
+C 0x9E82 un solo MSX
+C 0x9E84 el primer caracter: blanco
+C 0x9E87 en blanco
+C 0x9E89 ocho lineas: un caracter
+C 0x9E8C rellena la VRAM sin que moleste la interrupcion
+C 0x9E94 ocho lineas: un caracter
+C 0x9E97 rellena la VRAM sin que moleste la interrupcion
+C 0x9E9D y el cielo entero con ese caracter
+C 0x9EA2 rellena la VRAM sin que moleste la interrupcion
+L 0x9EA5 quita_el_fogonazo devuelve el color y los nombres
+C 0x9EA5 el color que tenia el cielo
+C 0x9EA8 lee un byte de la VRAM
+C 0x9EAD ocho lineas: un caracter
+C 0x9EB1 rellena la VRAM sin que moleste la interrupcion
+C 0x9EB7 ocho lineas: un caracter
+C 0x9EBB rellena la VRAM sin que moleste la interrupcion
+L 0x9EC1 otra_vez_los_nombres
+L 0x9EC2 otra_vez_los_nombres_2
+C 0x9EC2 escribe un byte en la VRAM
+B 0x9ED0 ===== EL MANDO =====
+L 0x9ED0 lee_el_mando lee el mando y los cursores y mueve el avion
+C 0x9ED0 los impactos que aguanta el jugador; con el bit 7, derribado
+C 0x9ED3 derribado
+C 0x9ED5 el avion cae: el morro abajo y la pantalla roja
+C 0x9ED8 el saludo que se envia al otro MSX: B6h
+C 0x9EDB no se ha perdido el enlace
+C 0x9EE0 los impactos recibidos del otro MSX
+C 0x9EE3 nueve impactos del otro jugador
+C 0x9EE5 el avion cae: el morro abajo y la pantalla roja
+L 0x9EE8 lee_el_mando_2
+C 0x9EE8 el piloto EJT, en blanco
+C 0x9EEA el piloto EJT: color
+C 0x9EED el piloto automatico; FFh, la demostracion
+C 0x9EF0 con el piloto automatico no se lee
+C 0x9EF2 el mando 1
+C 0x9EF9 los cursores
+C 0x9F00 la direccion anterior del mando
+C 0x9F03 las dos direcciones anteriores del mando
+C 0x9F06 la direccion del mando
+C 0x9F09 no sirve: lo pisa la comparacion siguiente
+C 0x9F0D los de la mitad izquierda y el de bajar
+C 0x9F15 arriba a la derecha
+L 0x9F1D derecha_y_abajo
+C 0x9F1D sube el morro: con el avion inclinado, tambien gira
+L 0x9F23 mitad_izquierda
+C 0x9F29 el mando a la izquierda
+C 0x9F2C sube el morro: con el avion inclinado, tambien gira
+L 0x9F2F izquierda_y_arriba
+C 0x9F32 el mando a la izquierda
+L 0x9F35 alabea_a_la_izquierda el mando a la izquierda
+C 0x9F35 cuanto responde: poco al primer toque, mucho si se mantiene
+L 0x9F38 suma_al_alabeo inclina el avion
+C 0x9F38 el alabeo del jugador
+C 0x9F3C el alabeo del jugador
+L 0x9F40 alabea_a_la_derecha
+C 0x9F40 cuanto responde: poco al primer toque, mucho si se mantiene
+L 0x9F43 resta_al_alabeo inclina el avion al otro lado
+C 0x9F43 el alabeo del jugador
+C 0x9F47 el alabeo del jugador
+L 0x9F4B tira_del_mando sube el morro: con el avion inclinado, tambien gira
+C 0x9F4B la tabla del coseno, 256 entradas
+C 0x9F4E el alabeo del jugador
+C 0x9F51 A, en DE
+C 0x9F54 el coseno del alabeo: cuanto sube
+C 0x9F55 la tabla del coseno, 256 entradas
+C 0x9F57 cuanto responde: poco al primer toque, mucho si se mantiene
+C 0x9F5C entre 2
+C 0x9F5F multiplica E por C; resultado en HL
+C 0x9F62 boca abajo, el mando va al reves
+C 0x9F65 el cabeceo del jugador
+C 0x9F69 el cabeceo del jugador
+C 0x9F6E el seno: cuanto gira
+C 0x9F70 multiplica E por C; resultado en HL
+C 0x9F73 1.440 cuartos de grado
+C 0x9F76 multiplica HL por BC; resultado en BC:DE
+C 0x9F79 el rumbo del jugador, en cuartos de grado (0 a 1439)
+C 0x9F7D el alabeo del jugador
+C 0x9F80 gira hacia el lado al que va inclinado
+L 0x9F88 empuja_el_mando
+C 0x9F88 la tabla del coseno, 256 entradas
+C 0x9F8B el alabeo del jugador
+C 0x9F92 la tabla del coseno, 256 entradas
+C 0x9F94 empujar hace la mitad
+C 0x9F97 multiplica E por C; resultado en HL
+C 0x9F9A boca abajo, el mando va al reves
+C 0x9F9D el cabeceo del jugador
+C 0x9FA1 el cabeceo del jugador
+C 0x9FA8 el seno: cuanto gira
+C 0x9FAA multiplica E por C; resultado en HL
+C 0x9FB0 multiplica HL por BC; resultado en BC:DE
+C 0x9FB3 el rumbo del jugador, en cuartos de grado (0 a 1439)
+C 0x9FB7 el alabeo del jugador
+C 0x9FBA gira al reves
+L 0x9FC2 suma_al_rumbo
+C 0x9FC4 por 2
+C 0x9FC7 la vuelta entera
+C 0x9FD0 el rumbo del jugador, en cuartos de grado (0 a 1439)
+L 0x9FD4 rumbo_sumado
+C 0x9FD5 el rumbo del jugador, en cuartos de grado (0 a 1439)
+L 0x9FD9 da_media_vuelta suma media vuelta al rumbo
+C 0x9FD9 el rumbo del jugador, en cuartos de grado (0 a 1439)
+L 0x9FE0 resta_al_rumbo
+C 0x9FE3 DE por 2
+C 0x9FE7 sin acarreo, para restar
+C 0x9FED la vuelta entera
+L 0x9FF1 rumbo_restado
+C 0x9FF1 el rumbo del jugador, en cuartos de grado (0 a 1439)
+L 0x9FF5 cuanto_gira cuanto responde: poco al primer toque, mucho si se mantiene
+C 0x9FF5 la direccion del mando
+C 0x9FFA las dos direcciones anteriores del mando
+C 0x9FFD la misma que antes
+C 0x9FFF cuanto gira el mando, al primer toque
+C 0xA003 y que la anterior
+C 0xA005 cuanto gira el mando, si se mantiene
+L 0xA00A boca_abajo_al_reves boca abajo, el mando va al reves
+C 0xA00A el alabeo del jugador
+C 0xA014 cambia de signo
+B 0xA018 ===== COMO VUELA EL F16 =====
+L 0xA018 vuela_el_jugador mueve el avion del jugador
+C 0xA018 el cabeceo del jugador
+C 0xA01B ha pasado de la vertical
+C 0xA024 se sigue por el otro lado
+C 0xA026 y el avion queda boca abajo
+C 0xA028 el cabeceo del jugador
+C 0xA02B suma media vuelta al rumbo
+C 0xA02E el alabeo del jugador
+C 0xA033 el alabeo del jugador
+L 0xA036 gira_por_el_alabeo
+C 0xA036 el seno del alabeo
+C 0xA03A inclinado, el rumbo cambia solo
+C 0xA03D multiplica E por C; resultado en HL
+C 0xA043 el alabeo del jugador
+C 0xA048 cambia de signo HL
+C 0xA04B el rumbo del jugador, en cuartos de grado (0 a 1439)
+L 0xA05C gira_por_el_alabeo_2
+C 0xA060 sin acarreo, para restar
+L 0xA06A gira_por_el_alabeo_3
+L 0xA06B apunta_el_rumbo
+C 0xA06B el rumbo del jugador, en cuartos de grado (0 a 1439)
+C 0xA06E de 1.440 a 256
+C 0xA074 divide HL:DE entre BC; cociente en DE, resto en HL
+C 0xA078 el rumbo del jugador, en vueltas de 256
+C 0xA07B la velocidad del jugador
+C 0xA07E lo que sube o baja el jugador
+C 0xA084 el cabeceo del jugador
+C 0xA087 cuesta abajo gana velocidad, cuesta arriba la pierde
+C 0xA08B sin acarreo, para restar
+L 0xA097 gana_velocidad
+L 0xA098 la_velocidad_del_f16
+C 0xA099 por debajo de 300, nada
+C 0xA0A0 de 300 a 350, que en el visor son 600 y 700, tiembla
+C 0xA0A9 y pierde dos
+C 0xA0AE entre 300 y 350 de velocidad, el avion tiembla
+L 0xA0B4 demasiado_deprisa
+C 0xA0B4 por encima de 700 le cuesta
+C 0xA0BC entre 2
+L 0xA0C5 velocidad_2
+L 0xA0C6 velocidad_3
+C 0xA0C9 0, un solo MSX; 1 o 2, que jugador es este
+C 0xA0CC un solo MSX
+C 0xA0D0 el mando 2 es la palanca de gases: atras acelera, adelante frena
+C 0xA0D9 el que toca
+L 0xA0DB velocidad_4
+C 0xA0DB lee W, Z y X
+C 0xA0DE frena
+C 0xA0E3 frena una centesima parte
+L 0xA0E9 velocidad_5
+C 0xA0EB la velocidad del jugador
+L 0xA0EE entra_en_perdida
+C 0xA0EE por debajo de 48, el morro cae
+C 0xA0F6 el cabeceo del jugador
+C 0xA102 de golpe
+L 0xA107 entra_en_perdida_2
+L 0xA10C entra_en_perdida_3
+C 0xA111 el cabeceo del jugador
+C 0xA11D por debajo de 96, algo menos
+L 0xA122 entra_en_perdida_4
+L 0xA124 cabeceo_del_jugador
+C 0xA124 el cabeceo del jugador
+L 0xA127 avanza_el_jugador
+C 0xA127 la altitud del jugador
+C 0xA12B ha tocado el suelo
+C 0xA130 el jugador se estrella
+C 0xA133 la tabla del coseno, 256 entradas
+C 0xA136 el rumbo del jugador, en vueltas de 256
+C 0xA13C el coseno del rumbo
+C 0xA13D la tabla del coseno, 256 entradas
+C 0xA13E la tabla del coseno, 256 entradas
+C 0xA141 el cabeceo del jugador
+C 0xA147 el coseno del cabeceo
+C 0xA148 la tabla del coseno, 256 entradas
+C 0xA149 multiplica E por C; resultado en HL
+C 0xA14C la velocidad del jugador
+C 0xA150 multiplica HL por BC; resultado en BC:DE
+C 0xA153 divide BC entre ocho
+C 0xA156 entre 2
+C 0xA158 lo que avanza el jugador en X
+C 0xA15B la tabla del seno, 256 entradas
+C 0xA15E el rumbo del jugador, en vueltas de 256
+C 0xA164 el seno del rumbo
+C 0xA165 la tabla del seno, 256 entradas
+C 0xA166 la tabla del coseno, 256 entradas
+C 0xA169 el cabeceo del jugador
+C 0xA16F el coseno del cabeceo
+C 0xA170 la tabla del coseno, 256 entradas
+C 0xA171 multiplica E por C; resultado en HL
+C 0xA174 la velocidad del jugador
+C 0xA178 multiplica HL por BC; resultado en BC:DE
+C 0xA17B divide BC entre ocho
+C 0xA17E entre 2
+C 0xA180 lo que avanza el jugador en Y
+C 0xA183 la tabla del seno, 256 entradas
+C 0xA186 el cabeceo del jugador
+C 0xA18C el seno del cabeceo
+C 0xA18D la tabla del seno, 256 entradas
+C 0xA190 la velocidad del jugador
+C 0xA193 multiplica HL por BC; resultado en BC:DE
+C 0xA196 divide BC entre ocho
+C 0xA199 divide BC entre ocho
+C 0xA19C lo que sube o baja el jugador
+C 0xA19F la X del jugador
+C 0xA1A2 lo que avanza el jugador en X
+C 0xA1A8 el rumbo del jugador, en vueltas de 256
+C 0xA1AB hacia que lado, en X
+C 0xA1BA la X del jugador, byte alto
+C 0xA1BE la X del jugador, byte alto
+L 0xA1C4 avanza_el_jugador_x
+C 0xA1C8 la X del jugador, byte alto
+C 0xA1CC la X del jugador, byte alto
+L 0xA1CF avanza_el_jugador_y
+C 0xA1CF la X del jugador
+C 0xA1D2 la Y del jugador
+C 0xA1D5 lo que avanza el jugador en Y
+C 0xA1DB el rumbo del jugador, en vueltas de 256
+C 0xA1DE hacia que lado, en Y
+C 0xA1E8 la Y del jugador, byte alto
+C 0xA1EC la Y del jugador, byte alto
+L 0xA1F2 avanza_el_jugador_y_2
+C 0xA1F6 la Y del jugador, byte alto
+C 0xA1FA la Y del jugador, byte alto
+L 0xA1FD altitud_del_jugador
+C 0xA1FD la Y del jugador
+C 0xA200 la altitud del jugador
+C 0xA203 lo que sube o baja el jugador
+C 0xA209 el cabeceo del jugador
+C 0xA20C sube o baja
+C 0xA216 el jugador se estrella
+L 0xA219 sube_el_jugador
+C 0xA21B 2.500: el techo
+L 0xA227 altitud_nueva
+C 0xA227 la altitud del jugador
+C 0xA22A el alabeo del jugador
+C 0xA22D a que lado va inclinado
+C 0xA232 cambia de signo
+L 0xA234 pierde_altitud
+C 0xA234 inclinado, baja un poco
+C 0xA23B y si esta mas que de canto, el doble
+L 0xA241 pierde_altitud_2
+C 0xA242 la altitud del jugador
+C 0xA245 ha tocado el suelo
+C 0xA247 el jugador se estrella
+L 0xA24A gasta_combustible
+C 0xA24A el combustible
+C 0xA24E veinte por vuelta
+C 0xA252 el combustible
+C 0xA25D se acabo: derribado
+C 0xA25F los impactos que aguanta el jugador; con el bit 7, derribado
+C 0xA262 el piloto FUL, en blanco
+C 0xA264 el piloto FUL: color de la aguja
+L 0xA267 combustible_apuntado
+C 0xA267 el combustible
+C 0xA26B baja la aguja del combustible
+L 0xA26E rayas_segun_la_altitud
+C 0xA26E una linea por cada cincuenta
+C 0xA271 la altitud del jugador
+C 0xA278 divide HL:DE entre BC; cociente en DE, resto en HL
+C 0xA27E la separacion entre rayas, segun la altitud
+C 0xA281 y segun el rumbo, por donde empiezan
+C 0xA284 el rumbo del jugador, en cuartos de grado (0 a 1439)
+C 0xA28C divide HL:DE entre BC; cociente en DE, resto en HL
+L 0xA28F rayas_segun_el_rumbo
+C 0xA28F la separacion entre rayas, segun la altitud
+C 0xA297 cambia de signo
+L 0xA29D endereza_el_avion
+C 0xA29E a que distancia del centro cae la primera raya del suelo
+C 0xA2A1 el alabeo del jugador
+C 0xA2A6 boca abajo no
+C 0xA2AD a que lado va inclinado
+C 0xA2B2 se endereza solo, punto a punto
+L 0xA2B7 endereza_el_avion_2
+L 0xA2B9 alabeo_nuevo
+C 0xA2B9 el alabeo del jugador
+L 0xA2BC avion_movido
+L 0xA2BD acelera_con_las_teclas lee W, Z y X
+C 0xA2BD los impactos recibidos del otro MSX
+C 0xA2C0 nueve impactos del otro jugador
+C 0xA2C5 los impactos que aguanta el jugador; con el bit 7, derribado
+C 0xA2C8 todavia vuela
+L 0xA2CD sin_motor
+L 0xA2D1 mira_w_z_x
+C 0xA2D1 la fila 5 del teclado
+C 0xA2D7 X, el freno
+C 0xA2D9 frena una centesima parte
+C 0xA2DD Z
+C 0xA2E1 frena lo mismo que X
+L 0xA2E5 mira_la_w
+C 0xA2E5 W
+C 0xA2E8 cinco mas
+L 0xA2EC angulo_desde_90 el arcotangente, restado de 90 grados
+C 0xA2F2 el menor, por 256
+C 0xA2F5 entre el mayor
+L 0xA300 angulo_desde_90_2
+C 0xA300 la tabla del arcotangente
+C 0xA304 la tabla del arcotangente
+C 0xA306 un cuarto de vuelta
+L 0xA30A angulo el arcotangente
+C 0xA30F el menor, por 256
+C 0xA313 entre el mayor
+L 0xA31E angulo_3
+C 0xA31E la tabla del arcotangente
+C 0xA322 la tabla del arcotangente
+B 0xA326 ===== DERRIBADO =====
+L 0xA326 se_estrella el jugador se estrella
+C 0xA326 recibe veinte bytes del otro MSX
+L 0xA329 pasa_de_nivel_el_otro
+C 0xA329 se le dice al otro MSX
+C 0xA32B D5h: el jugador se ha estrellado
+C 0xA32E envia veinte bytes al otro MSX
+C 0xA331 el nivel, menos uno
+C 0xA335 ya era el ultimo
+C 0xA337 escribe GAME OVER y los puntos
+C 0xA339 el nivel, menos uno
+L 0xA33C pantalla_en_rojo
+C 0xA33C todo rojo
+C 0xA33E toda la pantalla
+C 0xA340 32 unidades por punto
+C 0xA345 rellena un rectangulo: A, con que; C, ancho; D, alto en caracteres
+C 0xA348 sin sprites
+C 0xA34A la mira: linea
+C 0xA34D la mira: linea
+C 0xA34E espera 128 interrupciones
+C 0xA351 0, un solo MSX; 1 o 2, que jugador es este
+C 0xA354 con dos MSX se sigue jugando
+C 0xA355 prepara el nivel y empieza
+C 0xA358 espera 128 interrupciones
+C 0xA35B espera 128 interrupciones
+L 0xA35E fin_de_la_partida escribe GAME OVER y los puntos
+C 0xA35E calla las tres voces
+C 0xA361 sin sprites
+C 0xA363 la mira: linea
+C 0xA366 toda la pantalla
+C 0xA368 32 unidades por punto
+C 0xA36F rellena un rectangulo: A, con que; C, ancho; D, alto en caracteres
+C 0xA372 cinco marcos, uno dentro de otro
+C 0xA375 GAME OVER
+C 0xA37E cuanto se inclina la letra
+C 0xA381 a doble tamano
+C 0xA384 cuanto se amplia la letra
+C 0xA38D escribe C letras ampliadas e inclinadas
+C 0xA390 YOU SCORED
+C 0xA395 escribe C letras de (IY) con las del MSX
+C 0xA39B la puntuacion
+C 0xA39F pasa DE a cinco cifras en texto
+C 0xA3A2 las cifras del numero en texto
+C 0xA3A6 cinco cifras
+C 0xA3A9 escribe C letras de (IY) con las del MSX
+C 0xA3AE POINTS
+C 0xA3B0 escribe C letras de (IY) con las del MSX
+C 0xA3B3 el piloto automatico; FFh, la demostracion
+C 0xA3B6 era la demostracion
+C 0xA3BB espera, y con la barra vuelve a la portada
+C 0xA3BE espera, y con la barra vuelve a la portada
+C 0xA3C1 espera, y con la barra vuelve a la portada
+C 0xA3C4 espera, y con la barra vuelve a la portada
+C 0xA3C7 empieza otra vez desde la portada
+L 0xA3CA fin_de_la_demostracion
+C 0xA3CA espera 128 interrupciones
+C 0xA3CD empieza otra vez desde la portada
+L 0xA3D0 suma_lo_que_sobra diez puntos por misil y uno por cada treinta balas
+C 0xA3D0 los misiles que quedan
+C 0xA3D4 diez por misil
+C 0xA3D6 multiplica E por C; resultado en HL
+C 0xA3D9 la puntuacion
+C 0xA3DE las balas que quedan
+C 0xA3E6 treinta
+C 0xA3E9 divide HL:DE entre BC; cociente en DE, resto en HL
+C 0xA3EE la puntuacion
+L 0xA3F2 marcos_de_colores cinco marcos, uno dentro de otro
+C 0xA3F2 el primero, magenta
+C 0xA3F6 32 unidades por punto
+C 0xA3F8 cinco
+L 0xA3FD marcos_de_colores_2
+C 0xA401 rellena un rectangulo: A, con que; C, ancho; D, alto en caracteres
+C 0xA405 una fila y una columna mas adentro
+C 0xA40C el color siguiente
+C 0xA40E dos columnas menos
+C 0xA410 y dos filas menos
+C 0xA414 un RET: hueco que quedo sin usar
+B 0xA418 ===== EL CANON =====
+L 0xA418 dispara_el_canon dispara el canon
+C 0xA418 empieza en 1
+C 0xA41A se esta disparando el canon
+C 0xA41D las balas que quedan
+C 0xA422 no le quedan
+C 0xA426 las balas que quedan
+C 0xA42A el ruido del canon
+C 0xA42C hace sonar el efecto A, de 0 a 4
+C 0xA42F la mira: color
+C 0xA432 no hay nadie en la mira
+C 0xA437 la ficha del primer enemigo
+C 0xA43B a que distancia esta, byte alto
+C 0xA43E el primero esta a tiro
+C 0xA442 la ficha del segundo enemigo
+C 0xA446 a que distancia esta, byte alto
+C 0xA449 lo esta el segundo
+C 0xA44D la ficha del tercer enemigo
+L 0xA451 le_da_al_enemigo
+C 0xA451 los impactos que aguanta
+C 0xA454 la puntuacion
+C 0xA457 siete puntos
+C 0xA45B la puntuacion
+C 0xA45E los impactos dados con el canon
+C 0xA461 los impactos dados con el canon
+C 0xA462 se le dice al otro MSX
+C 0xA464 se ha alcanzado al otro con el canon
+L 0xA467 sale_la_bala
+C 0xA467 una por cada ala
+C 0xA46A desde abajo
+C 0xA470 la primera bala: linea y columna
+L 0xA474 sale_la_otra_bala
+C 0xA474 la segunda bala: linea y columna
+L 0xA478 cae_derribado el avion cae: el morro abajo y la pantalla roja
+C 0xA478 el cabeceo del jugador
+C 0xA47B ya cae en picado
+C 0xA47F el cabeceo del jugador
+C 0xA482 el piloto EJT, en rojo
+C 0xA484 el piloto EJT: color
+C 0xA48A lee un byte de la VRAM
+C 0xA48D ya estaba
+C 0xA490 negro sobre rojo
+C 0xA495 rellena la VRAM sin que moleste la interrupcion
+L 0xA498 cambia_de_signo_bc cambia de signo BC
+L 0xA499 cambia_de_signo_ab
+C 0xA49B el byte bajo, invertido
+C 0xA49F el alto, tambien
+C 0xA4A0 y se suma uno
+B 0xA4A2 ===== LAS DEMAS TECLAS =====
+L 0xA4A2 lee_las_teclas lee las teclas de la cabina
+C 0xA4A2 la fila 7 del teclado
+C 0xA4A7 ninguna
+C 0xA4AC STOP: pausa
+C 0xA4B1 calla las tres voces
+C 0xA4B4 espera a que se pulse y se suelte
+C 0xA4B7 prepara el PSG y otra vez el gancho
+L 0xA4BA mira_f5
+C 0xA4BA F5
+C 0xA4BC escribe CHANGE y cambia de arma
+C 0xA4C1 BS: las contramedidas
+C 0xA4C3 BS: la probabilidad del misil baja
+L 0xA4C6 mira_los_numeros
+C 0xA4C6 la fila 0: del 0 al 7
+C 0xA4CB ninguna
+C 0xA4CD del 0 al 7: cuanto responde el mando
+C 0xA4D0 la fila 6
+C 0xA4D5 ninguna
+C 0xA4DA F1: otro blanco
+C 0xA4DC pasa al enemigo siguiente
+C 0xA4DF F2: el radar
+C 0xA4E1 cambia entre mirar hacia abajo y hacia arriba
+C 0xA4E4 F3: el piloto automatico
+C 0xA4E6 pone o quita el piloto automatico
+L 0xA4E9 mira_el_mando_2
+C 0xA4E9 el gatillo del mando 2
+C 0xA4EE otro blanco
+C 0xA4EF pasa al enemigo siguiente
+C 0xA4F2 la barra o el gatillo del mando 2; de paso, remueve el azar
+C 0xA4F5 la barra saca de la demostracion
+C 0xA4F6 la demostracion se acaba y empieza una partida
+C 0xA4F9 la fila 2
+C 0xA4FE A: el posquemador
+C 0xA500 A: 14 mas de velocidad por 128 de combustible
+C 0xA503 los dos puntos de un teclado japones
+C 0xA508 la fila 3
+C 0xA50D C: el semiautomatico
+C 0xA50F pone o quita el modo semiautomatico
+C 0xA512 la fila 8
+C 0xA517 HOME: se acaba la partida
+C 0xA519 HOME: se acaba la partida
+L 0xA51D cambia_de_arma escribe CHANGE y cambia de arma
+C 0xA51D cuatro vueltas sin poder disparar
+C 0xA51F lo que dura el cartel CHANGE
+C 0xA529 nueve letras
+C 0xA52B escribe C letras de (IY) con las del panel
+L 0xA52E pone_la_otra_arma pone la otra arma
+C 0xA52E el arma elegida: 0, canon; 1, misiles
+C 0xA531 del canon a los misiles y al reves
+C 0xA533 el arma elegida: 0, canon; 1, misiles
+C 0xA536 los misiles
+L 0xA542 pone_el_canon
+L 0xA546 escribe_el_arma
+C 0xA54B escribe C letras de (IY) con las del panel
+L 0xA54E elige_otro_blanco pasa al enemigo siguiente
+C 0xA54E 0, un solo MSX; 1 o 2, que jugador es este
+C 0xA551 con dos MSX solo hay uno
+C 0xA553 el nivel, menos uno
+C 0xA556 en el nivel 1 tambien
+C 0xA559 lo que falta para que llegue el misil propio
+C 0xA55C con un misil en el aire no se cambia
+C 0xA55E el nivel, menos uno
+C 0xA561 tres, desde el nivel 6
+C 0xA566 el enemigo elegido como blanco
+C 0xA569 la ficha del segundo enemigo
+C 0xA56C sin acarreo, para restar
+C 0xA56F ¿es cero?
+C 0xA575 la ficha del tercer enemigo
+L 0xA57B del_segundo_al_primero
+C 0xA57B el enemigo elegido como blanco
+C 0xA57E la ficha del primer enemigo
+C 0xA581 sin acarreo, para restar
+C 0xA584 ¿es cero?
+C 0xA589 la ficha del segundo enemigo
+L 0xA58C blanco_elegido
+C 0xA58C el enemigo elegido como blanco
+L 0xA591 cambia_el_radar cambia entre mirar hacia abajo y hacia arriba
+C 0xA591 lo que abarca el radar: 006Eh, hacia abajo; 01D6h, hacia arriba
+C 0xA594 miraba hacia abajo
+C 0xA598 hacia abajo
+L 0xA5A2 radar_hacia_arriba
+C 0xA5A2 hacia arriba
+L 0xA5A9 escribe_el_modo_del_radar
+C 0xA5A9 lo que abarca el radar: 006Eh, hacia abajo; 01D6h, hacia arriba
+C 0xA5B1 escribe C letras de (IY) con las del panel
+L 0xA5B4 frena frena una centesima parte
+C 0xA5B4 la velocidad del jugador
+C 0xA5BB cien
+C 0xA5BE divide HL:DE entre BC; cociente en DE, resto en HL
+C 0xA5C1 la velocidad del jugador
+C 0xA5C4 sin acarreo, para restar
+C 0xA5C7 la velocidad del jugador
+L 0xA5CB cambia_la_respuesta del 0 al 7: cuanto responde el mando
+L 0xA5CD que_numero
+C 0xA5CD entre 2
+L 0xA5D6 cambia_la_respuesta_2
+C 0xA5D7 ninguna de esas
+C 0xA5DA de 2 a 9 al primer toque
+C 0xA5DC cuanto gira el mando, al primer toque
+C 0xA5E0 por 2
+C 0xA5E1 y el triple si se mantiene
+C 0xA5E2 cuanto gira el mando, si se mantiene
+L 0xA5E6 sale_de_la_demostracion la demostracion se acaba y empieza una partida
+C 0xA5E6 el piloto automatico; FFh, la demostracion
+C 0xA5E9 no era la demostracion
+C 0xA5EF la puntuacion
+C 0xA5F3 el nivel, menos uno
+C 0xA5F6 el piloto automatico; FFh, la demostracion
+C 0xA5F9 prepara el nivel y empieza
+L 0xA5FC dedicatoria_escondida
+C 0xA5FC la fila 6
+C 0xA601 sin CTRL, nada
+C 0xA604 y sin SHIFT, tampoco
+C 0xA610 escribe C letras de (IY) con las del MSX
+L 0xA613 piloto_automatico pone o quita el piloto automatico
+C 0xA613 el piloto automatico; FFh, la demostracion
+C 0xA619 en la demostracion no
+C 0xA61C lo pone o lo quita
+C 0xA61E el piloto automatico; FFh, la demostracion
+C 0xA621 MANUAL, SEMI-AUTO o AUTOPILOT
+L 0xA624 semiautomatico pone o quita el modo semiautomatico
+C 0xA624 el modo semiautomatico
+C 0xA627 lo pone o lo quita
+C 0xA629 el modo semiautomatico
+C 0xA62C la velocidad del jugador
+C 0xA62F la velocidad que mantiene el modo semiautomatico
+C 0xA632 MANUAL, SEMI-AUTO o AUTOPILOT
+L 0xA635 abandona_la_partida HOME: se acaba la partida
+C 0xA635 0, un solo MSX; 1 o 2, que jugador es este
+C 0xA638 un solo MSX
+C 0xA63C diez puntos por misil y uno por cada treinta balas
+C 0xA63F sin sprites
+C 0xA641 la mira: linea
+C 0xA644 escribe GAME OVER y los puntos
+L 0xA647 abandona_entre_dos
+C 0xA647 veinte puntos
+C 0xA64A la puntuacion
+C 0xA64E la puntuacion
+B 0xA654 ===== EL MISIL PROPIO =====
+L 0xA654 sigue_el_misil lleva el misil hacia el blanco
+C 0xA654 lo que falta para que llegue el misil propio
+C 0xA657 no hay ninguno en el aire
+C 0xA659 el misil del jugador: color
+C 0xA65C amarillo oscuro
+C 0xA65E el misil del jugador: color
+C 0xA65F el enemigo elegido como blanco
+C 0xA663 la mira: linea
+C 0xA666 el misil del jugador: columna
+C 0xA669 la mira: linea
+C 0xA66A el blanco no se ve
+C 0xA66F viene por la derecha
+C 0xA674 cuatro columnas hacia dentro
+L 0xA67A misil_desde_la_izquierda
+C 0xA67A viene por la izquierda
+L 0xA681 misil_arriba_o_abajo
+C 0xA686 tres lineas mas abajo
+L 0xA68B misil_arriba
+C 0xA68B tres lineas mas arriba
+L 0xA68D misil_a_los_lados
+C 0xA694 tres columnas a la derecha
+L 0xA699 misil_a_la_izquierda
+C 0xA699 tres columnas a la izquierda
+L 0xA69B misil_apuntado
+L 0xA69C tiembla_el_misil
+C 0xA69D un numero al azar
+C 0xA6A0 una de cada dos veces
+C 0xA6A4 a un lado o al otro
+L 0xA6AC tiembla_el_misil_2
+L 0xA6AD tiembla_el_misil_3
+C 0xA6AE una de cada dos veces
+C 0xA6B2 arriba o abajo
+L 0xA6BA tiembla_el_misil_4
+L 0xA6BB llega_el_misil
+C 0xA6BB el sprite del misil
+C 0xA6C1 32 bytes
+C 0xA6C4 copia a la VRAM sin que moleste la interrupcion
+C 0xA6C7 lo que falta para que llegue el misil propio
+C 0xA6CB lo que falta para que llegue el misil propio
+C 0xA6D1 ha llegado
+C 0xA6D4 el misil explota
+C 0xA6D7 la mira: linea
+C 0xA6DA que sprite usa
+C 0xA6E0 el misil del jugador: linea
+C 0xA6E3 tiene que caer a tres lineas
+C 0xA6E5 la mira: linea
+C 0xA6EC el misil del jugador: columna
+C 0xA6EF y a tres columnas
+C 0xA6F9 derribado
+C 0xA6FD la puntuacion
+C 0xA700 cuarenta puntos
+C 0xA704 la puntuacion
+C 0xA70B en rojo
+C 0xA70E se ha derribado al otro jugador con un misil
+C 0xA711 enciende la pantalla un momento
+L 0xA714 explota_el_misil el misil explota
+C 0xA71A 32 bytes
+C 0xA71D copia a la VRAM sin que moleste la interrupcion
+C 0xA720 la explosion
+C 0xA722 hace sonar el efecto A, de 0 a 4
+C 0xA725 un RET: hueco que quedo sin usar
+L 0xA728 quita_el_misil
+C 0xA728 fuera de la pantalla
+C 0xA72A el misil del jugador: linea
+C 0xA72D el misil del jugador: linea
+C 0xA72E devuelve el color y los nombres
+C 0xA731 cuatro lineas que separan el cielo del panel
+B 0xA734 ===== EL PILOTO AUTOMATICO =====
+L 0xA734 vuela_solo persigue al blanco, si esta puesto
+C 0xA734 el piloto automatico; FFh, la demostracion
+C 0xA737 va a mano
+C 0xA738 el semiautomatico mantiene la velocidad
+C 0xA73B lo que falta para que llegue el misil propio
+C 0xA73E con un misil en el aire se aparta
+C 0xA741 la mira: linea
+C 0xA744 la mira: linea
+C 0xA745 no hay blanco
+C 0xA74A el alabeo del jugador
+C 0xA74D el alabeo del jugador
+C 0xA74E a que lado va inclinado
+C 0xA752 el alabeo del jugador
+C 0xA753 el alabeo del jugador
+L 0xA755 se_endereza
+L 0xA758 persigue_al_blanco
+C 0xA758 el enemigo elegido como blanco
+C 0xA75C a que distancia esta, byte alto
+C 0xA75F a menos de 768 se pone detras
+C 0xA763 el rumbo del jugador, en vueltas de 256
+C 0xA766 su rumbo
+C 0xA76C el blanco se aleja
+C 0xA770 el rumbo del jugador, en vueltas de 256
+C 0xA773 cambia de signo
+L 0xA778 persigue_al_blanco_2
+C 0xA778 el rumbo del jugador, en vueltas de 256
+L 0xA77B cuanto_le_falta
+C 0xA77B en que direccion esta
+C 0xA781 a que lado esta
+C 0xA783 el alabeo del jugador
+C 0xA78C ya va bastante inclinado
+L 0xA790 inclina_el_avion
+C 0xA790 siete
+C 0xA792 inclina el avion al otro lado
+L 0xA798 inclina_el_avion_2
+C 0xA79D ya va bastante inclinado
+L 0xA7A2 inclina_el_avion_3
+C 0xA7A2 siete
+C 0xA7A4 inclina el avion
+L 0xA7A7 velocidad_del_blanco
+C 0xA7A7 la velocidad del jugador
+C 0xA7AA su velocidad, byte bajo
+C 0xA7AD su velocidad, byte alto
+C 0xA7B0 a que distancia esta, byte alto
+C 0xA7B3 de cerca, el canon
+C 0xA7B5 el arma elegida: 0, canon; 1, misiles
+C 0xA7BB ya lo lleva puesto
+C 0xA7C3 escribe CHANGE y cambia de arma
+C 0xA7C6 pone la otra arma
+C 0xA7C9 escribe CHANGE y cambia de arma
+L 0xA7D1 de_lejos_misiles
+C 0xA7D1 ya los lleva puestos
+C 0xA7D6 los misiles que quedan
+C 0xA7D9 no le quedan
+C 0xA7E1 escribe CHANGE y cambia de arma
+C 0xA7E4 pone la otra arma
+C 0xA7E7 escribe CHANGE y cambia de arma
+L 0xA7EE un_poco_mas_rapido
+C 0xA7EF cincuenta mas que el blanco
+L 0xA7F5 iguala_la_velocidad
+C 0xA7F5 sin acarreo, para restar
+C 0xA7FE frena una centesima parte
+L 0xA804 acelera_solo
+C 0xA804 la velocidad del jugador
+C 0xA807 de cinco en cinco
+C 0xA80B la velocidad del jugador
+L 0xA80E dispara_solo
+C 0xA80E en la demostracion tambien dispara
+L 0xA812 dispara_en_la_demostracion en la demostracion tambien dispara
+C 0xA812 el piloto automatico; FFh, la demostracion
+C 0xA815 solo en la demostracion
+C 0xA818 el arma elegida: 0, canon; 1, misiles
+C 0xA81B la mira: color
+C 0xA81E con misiles
+C 0xA824 no hay nadie en la mira
+C 0xA827 el ruido del canon
+C 0xA829 hace sonar el efecto A, de 0 a 4
+C 0xA82C un RET: hueco que quedo sin usar
+C 0xA82F dispara el canon
+L 0xA832 lanza_en_la_demostracion
+C 0xA833 no hay blanco
+C 0xA836 el tiempo hasta el blanco
+C 0xA839 a menos de diez segundos
+C 0xA83B lanza un misil
+L 0xA83F vibra_el_avion entre 300 y 350 de velocidad, el avion tiembla
+C 0xA83F el alabeo del jugador
+C 0xA843 un numero al azar
+C 0xA846 un poco a un lado o a otro
+L 0xA84E vibra_el_avion_2
+C 0xA84F el alabeo del jugador
+L 0xA853 contramedidas BS: la probabilidad del misil baja
+C 0xA853 el piloto ECM: color
+C 0xA856 ya se ha usado con este
+C 0xA859 lo que falta para que llegue el misil enemigo
+C 0xA85C no viene ninguno
+C 0xA85E la probabilidad de que acierte el misil enemigo
+C 0xA861 32 menos: en el nivel 1, a cero
+C 0xA866 nunca llega aqui: la probabilidad no baja de 32
+L 0xA868 contramedidas_2
+C 0xA868 la probabilidad que queda tras las maniobras
+C 0xA86B el piloto ECM, en magenta
+C 0xA86D el piloto ECM: color
+L 0xA871 mantiene_la_velocidad el semiautomatico mantiene la velocidad
+C 0xA871 el modo semiautomatico
+C 0xA874 no esta puesto
+C 0xA876 la velocidad del jugador
+C 0xA879 la velocidad que mantiene el modo semiautomatico
+C 0xA87D sin acarreo, para restar
+C 0xA881 frena una centesima parte
+C 0xA884 la velocidad del jugador
+C 0xA887 de cinco en cinco
+C 0xA88B la velocidad del jugador
+B 0xA88F ===== DOS MSX CON UN CABLE =====
+L 0xA88F envia_los_datos envia veinte bytes al otro MSX
+C 0xA88F 0, un solo MSX; 1 o 2, que jugador es este
+C 0xA892 un solo MSX
+C 0xA894 veinte
+C 0xA896 los veinte bytes que se envian
+L 0xA89E recoge_lo_que_se_envia
+C 0xA89E la direccion, byte bajo
+C 0xA8A1 la direccion, byte alto
+C 0xA8A9 el byte que viaja
+L 0xA8B3 reparte_lo_recibido coloca los veinte bytes que han llegado
+C 0xA8B3 20 veces
+C 0xA8B5 los veinte bytes que se reciben
+C 0xA8BD el byte que viaja
+C 0xA8C0 no empieza por el saludo: no vale
+L 0xA8C3 reparte_lo_recibido_2
+C 0xA8C3 la direccion, byte bajo
+C 0xA8C6 la direccion, byte alto
+C 0xA8CD el byte que viaja
+L 0xA8D8 envia_por_el_cable
+C 0xA8D8 que la interrupcion no moleste
+C 0xA8DA la interrupcion no debe tocar la VRAM
+C 0xA8DD el mezclador
+C 0xA8E2 el puerto A, de salida
+C 0xA8E5 el mezclador
+C 0xA8EB el registro 14 mira al puerto 2
+C 0xA8EE empieza en 255
+C 0xA8F0 el reloj del cable entre los dos MSX
+C 0xA8F8 y otra vez de entrada
+C 0xA8FB que voces suenan, y cual lleva ruido
+L 0xA901 espera_al_otro
+C 0xA901 lo que llega por el puerto 2
+C 0xA906 una linea arriba
+C 0xA90A y la otra abajo
+C 0xA90E ocho NOP: el ritmo del cable
+C 0xA911 ocho NOP: el ritmo del cable
+C 0xA914 ocho NOP: el ritmo del cable
+C 0xA917 ocho NOP: el ritmo del cable
+C 0xA91F el puerto, de salida
+C 0xA922 que voces suenan, y cual lleva ruido
+C 0xA928 todas las lineas arriba
+C 0xA930 los veinte bytes que se envian
+C 0xA933 veinte
+C 0xA935 un uno
+C 0xA937 un cero
+L 0xA939 envia_un_byte
+C 0xA93A ocho bits
+C 0xA93C los veinte bytes que se envian
+L 0xA93D envia_un_bit
+C 0xA93E primero el mas alto
+L 0xA947 envia_un_uno
+L 0xA94B cambia_el_reloj
+C 0xA94B el reloj del cable entre los dos MSX
+C 0xA94E cada bit cambia el reloj: asi sabe el otro que hay uno nuevo
+C 0xA950 el reloj del cable entre los dos MSX
+C 0xA957 al puerto
+C 0xA95E por 2
+C 0xA95F ocho NOP: el ritmo del cable
+C 0xA962 ocho NOP: el ritmo del cable
+C 0xA965 ocho NOP: el ritmo del cable
+C 0xA972 se acabo: todo abajo
+C 0xA979 a cero
+C 0xA97B se esta disparando el canon
+C 0xA97E la interrupcion no debe tocar la VRAM
+C 0xA981 se ha alcanzado al otro con el canon
+L 0xA985 recibe_los_datos recibe veinte bytes del otro MSX
+C 0xA985 0, un solo MSX; 1 o 2, que jugador es este
+C 0xA988 un solo MSX
+C 0xA98A una espera que nadie descuenta
+C 0xA98D cuenta o punto de trabajo, X
+C 0xA990 empieza en 255
+C 0xA992 la interrupcion no debe tocar la VRAM
+C 0xA995 el reloj del cable entre los dos MSX
+C 0xA99D el puerto, de salida
+C 0xA9A0 que voces suenan, y cual lleva ruido
+C 0xA9A8 estoy listo
+C 0xA9B3 y de entrada
+C 0xA9B6 que voces suenan, y cual lleva ruido
+L 0xA9BC espera_el_primer_bit
+C 0xA9BC lo que llega por el puerto 2
+C 0xA9C1 todavia no
+C 0xA9C6 ocho NOP: el ritmo del cable
+C 0xA9C9 veinte bytes
+C 0xA9CC los veinte bytes que se reciben
+L 0xA9CF recibe_un_byte
+C 0xA9D2 ocho bits
+L 0xA9D4 espera_un_bit
+C 0xA9D5 cuenta o punto de trabajo, X
+C 0xA9DB sin acarreo, para restar
+C 0xA9E2 lo que llega
+C 0xA9E7 el reloj del cable entre los dos MSX
+C 0xA9EC la linea del reloj
+C 0xA9EF no ha cambiado
+C 0xA9F5 ha cambiado: hay un bit
+C 0xA9F7 el reloj del cable entre los dos MSX
+C 0xA9FB la linea de los datos
+C 0xAA00 un cero
+L 0xAA05 recibe_un_uno
+L 0xAA07 recibe_otro_bit
+C 0xAA0A por 2
+L 0xAA0F byte_recibido
+C 0xAA10 al buzon de lo recibido
+C 0xAA13 hasta veinte
+L 0xAA16 fin_de_la_recepcion
+C 0xAA1C el puerto, de salida
+C 0xAA1F que voces suenan, y cual lleva ruido
+C 0xAA27 todo abajo
+C 0xAA2C a cero
+C 0xAA2E la interrupcion no debe tocar la VRAM
+C 0xAA31 coloca los veinte bytes que han llegado
+L 0xAA34 espera_corta ocho NOP: el ritmo del cable
+C 0xAA34 le da tiempo al chip de video
+L 0xAA3D elige_el_puerto_2 el registro 14 mira al puerto 2
+C 0xAA42 el puerto 2, no el 1
+C 0xAA44 y sus lineas de salida
+L 0xAA4C como_le_ha_ido_al_otro
+C 0xAA4C el otro jugador nos ha derribado con un misil
+C 0xAA4F nos ha dado con un misil
+C 0xAA53 la cuenta de la explosion del primer enemigo
+C 0xAA56 el otro no se ha estrellado
+C 0xAA59 los impactos que aguanta el jugador; con el bit 7, derribado
+C 0xAA5C los puntos, solo si se sigue en vuelo
+C 0xAA5E diez puntos por misil y uno por cada treinta balas
+C 0xAA61 el nivel, menos uno
+C 0xAA65 era el ultimo nivel
+C 0xAA67 escribe GAME OVER y los puntos
+C 0xAA6A el nivel, menos uno
+C 0xAA6D prepara el nivel y empieza
+L 0xAA70 posquemador A: 14 mas de velocidad por 128 de combustible
+C 0xAA70 el combustible
+C 0xAA73 128 menos
+C 0xAA77 ¿es cero?
+C 0xAA7D el combustible
+C 0xAA80 la velocidad del jugador
+C 0xAA83 14 mas
+C 0xAA87 la velocidad del jugador
+L 0xAA8B sin_combustible
+C 0xAA8B derribado
+C 0xAA8D los impactos que aguanta el jugador; con el bit 7, derribado
+C 0xAA90 el piloto FUL, en blanco
+C 0xAA92 el piloto FUL: color de la aguja
+L 0xAA96 espera_un_rato espera, y con la barra vuelve a la portada
+L 0xAA99 espera_un_rato_2
+C 0xAA99 el espacio
+C 0xAA9F empieza otra vez desde la portada
+B 0xAAA8 ===== UTILIDADES =====
+L 0xAAA8 escribe_en_la_ram escribe L letras del panel en la pantalla de RAM
+C 0xAAAA ocho lineas
+C 0xAAB2 por ocho
+L 0xAABE escribe_en_la_ram_2
+C 0xAAC0 de (C, E) a la direccion y al bit
+C 0xAAD1 la letra siguiente
+C 0xAAD8 escribe L letras del panel en la pantalla de RAM
+L 0xAADC divide divide HL:DE entre BC; cociente en DE, resto en HL
+C 0xAADE dieciseis bits
+L 0xAAE0 divide_un_bit
+C 0xAAE0 DE por 2
+C 0xAAE9 sin acarreo, para restar
+L 0xAAF4 no_cabe
+L 0xAAF5 divide_otro_bit
+L 0xAAFC seis_dibujos seis dibujos a doble tamano
+C 0xAAFC amplia un caracter y lo gira en los cuatro cuartos
+C 0xAAFF otros cinco
+L 0xAB01 seis_dibujos_2
+C 0xAB07 amplia un caracter y lo gira en los cuatro cuartos
+L 0xAB10 amplia_un_dibujo amplia un caracter y lo gira en los cuatro cuartos
+C 0xAB10 los ocho bytes siguientes
+C 0xAB15 pasa ocho bytes de filas a columnas
+C 0xAB18 dieciseis mas alla
+C 0xAB1D pasa ocho bytes de filas a columnas
+C 0xAB20 veinticuatro atras
+C 0xAB25 pasa ocho bytes de filas a columnas
+C 0xAB2D pasa ocho bytes de filas a columnas
+L 0xAB30 gira_un_caracter pasa ocho bytes de filas a columnas
+C 0xAB31 el punto de la izquierda
+L 0xAB33 gira_una_fila
+L 0xAB35 gira_un_punto
+C 0xAB3A enciende el punto girado
+L 0xAB3C gira_otro_punto
+C 0xAB45 entre 2
+L 0xAB4C cambia_de_signo_de cambia de signo DE
+C 0xAB4D se invierten los dos bytes
+C 0xAB55 y se suma uno
+L 0xAB58 cambia_de_signo_hl cambia de signo HL
+C 0xAB59 se invierten los dos bytes
+C 0xAB61 y se suma uno
+L 0xAB64 multiplica_16 multiplica HL por BC; resultado en BC:DE
+C 0xAB65 el multiplicando
+C 0xAB6E dieciseis bits
+L 0xAB70 multiplica_16_2
+C 0xAB70 DE por 2
+C 0xAB7F el multiplicando
+L 0xAB87 multiplica_16_3
+L 0xAB88 multiplica_16_4
+L 0xAB8E multiplica_8 multiplica E por C; resultado en HL
+C 0xAB94 ocho bits
+L 0xAB96 multiplica_8_2
+C 0xAB96 HL por 2
+L 0xAB9F multiplica_8_3
+L 0xABA5 monta_las_tablas monta el seno y el coseno de una vuelta entera
+C 0xABA5 la tabla del seno, 256 entradas
+C 0xABA8 un cuarto de vuelta, subiendo
+C 0xABAB el mismo cuarto, al reves
+C 0xABAE un cuarto de vuelta, subiendo
+C 0xABB1 el mismo cuarto, al reves
+C 0xABB4 la tabla del coseno, 256 entradas
+C 0xABB7 el mismo cuarto, al reves
+C 0xABBA un cuarto de vuelta, subiendo
+C 0xABBD el mismo cuarto, al reves
+C 0xABC0 un cuarto de vuelta, subiendo
+L 0xABC3 cuarto_que_sube un cuarto de vuelta, subiendo
+C 0xABC9 64 bytes
+L 0xABCC cuarto_que_baja el mismo cuarto, al reves
+L 0xABD2 cuarto_que_baja_2
+C 0xABD2 los caracteres, de uno en uno
+L 0xABDA entre_ocho divide BC entre ocho
+C 0xABDA entre 2
+C 0xABDE entre 2
+C 0xABE2 entre 2
+L 0xABE8 cinco_cifras pasa DE a cinco cifras en texto
+C 0xABEB las decenas de millar
+C 0xABEE divide HL:DE entre BC; cociente en DE, resto en HL
+C 0xABF2 a texto
+C 0xABF4 las cifras del numero en texto
+C 0xABFC los millares
+C 0xABFF divide HL:DE entre BC; cociente en DE, resto en HL
+C 0xAC03 a texto
+C 0xAC05 las cifras del numero, desde los millares
+L 0xAC08 tres_cifras pasa HL a tres cifras en texto
+C 0xAC0D las centenas
+C 0xAC10 divide HL:DE entre BC; cociente en DE, resto en HL
+C 0xAC14 a texto
+C 0xAC16 las cifras del numero, desde las centenas
+L 0xAC19 dos_cifras pasa HL a dos cifras en texto
+C 0xAC1E las decenas
+C 0xAC21 divide HL:DE entre BC; cociente en DE, resto en HL
+C 0xAC25 a texto
+C 0xAC27 las cifras del numero, desde las decenas
+C 0xAC2B y las unidades
+C 0xAC2D las cifras del numero: las unidades
+L 0xAC31 azar un numero al azar
+C 0xAC33 el ultimo byte del numero al azar
+C 0xAC36 los cinco bytes
+L 0xAC38 azar_2
+C 0xAC38 el ultimo byte del numero al azar
+C 0xAC3A cada uno con el siguiente
+C 0xAC3E el ultimo byte del numero al azar
+C 0xAC41 y luego suma uno al numero entero
+L 0xAC43 azar_3
+C 0xAC43 el ultimo byte del numero al azar
+L 0xAC49 azar_4
+C 0xAC49 el numero al azar
+L 0xAC4D sale_de_la_pantalla_de_nivel
+B 0xAC4F ===== LA PORTADA =====
+L 0xAC4F dibuja_la_portada dibuja la portada y espera F1 o F2
+C 0xAC54 32 unidades por punto
+C 0xAC56 toda la pantalla
+C 0xAC58 rellena un rectangulo: A, con que; C, ancho; D, alto en caracteres
+C 0xAC5B blanco sobre azul
+C 0xAC60 32 unidades por punto
+C 0xAC64 rellena un rectangulo: A, con que; C, ancho; D, alto en caracteres
+C 0xAC6B el logotipo de Nexa, en rojo claro
+C 0xAC70 rellena un rectangulo: A, con que; C, ancho; D, alto en caracteres
+C 0xAC7C copia a la VRAM sin que moleste la interrupcion
+C 0xAC88 copia a la VRAM sin que moleste la interrupcion
+C 0xAC8B ASCII PRESENTS
+C 0xAC94 escribe C letras de (IY) con las del MSX
+C 0xAC97 amarillo sobre azul
+C 0xACA0 rellena un rectangulo: A, con que; C, ancho; D, alto en caracteres
+C 0xACA3 F16
+C 0xACA5 seis veces mas grande
+C 0xACA8 cuanto se amplia la letra
+C 0xACB1 escribe C letras ampliadas e inclinadas
+C 0xACB4 FIGHTING
+C 0xACB6 a su tamano, pero inclinado
+C 0xACB8 cuanto se amplia la letra
+C 0xACBB cuanto se inclina la letra
+C 0xACC4 escribe C letras ampliadas e inclinadas
+C 0xACC7 FALCON
+C 0xACCF escribe C letras ampliadas e inclinadas
+C 0xACD2 COPYRIGHT 1984
+C 0xACDB escribe C letras de (IY) con las del MSX
+C 0xACDE NEXA CORPORATION
+C 0xACE3 escribe C letras de (IY) con las del MSX
+C 0xACEC ocho lineas: un caracter
+C 0xACEF copia a la VRAM sin que moleste la interrupcion
+C 0xACF6 PRESS F1 OR F2 FOR A ONE
+C 0xACFB escribe C letras de (IY) con las del MSX
+C 0xACFE OR TWO MACHINE GAME.
+C 0xAD03 escribe C letras de (IY) con las del MSX
+C 0xAD0F copia a la VRAM sin que moleste la interrupcion
+C 0xAD12 gancho vacio: en C000h solo hay un RET
+C 0xAD18 lo que aguanta la portada
+L 0xAD1A espera_f1_o_f2
+C 0xAD1A la fila 6 del teclado
+C 0xAD23 F1: un solo MSX
+C 0xAD25 dibuja la cabina entera
+C 0xAD28 F2: dos
+C 0xAD2A ARE YOU PLAYER 1 OR PLAYER 2
+C 0xAD37 dibuja la cabina entera
+L 0xAD3A espera_media_vuelta espera 128 interrupciones
+C 0xAD3C la cuenta de interrupciones
+C 0xAD3F 128
+L 0xAD42 espera_media_vuelta_2
+C 0xAD42 la cuenta de interrupciones
+L 0xAD4C tiempo_al_blanco cuanto tardaria un misil en llegar
+C 0xAD4C el enemigo elegido como blanco
+C 0xAD50 a que distancia esta, byte bajo
+C 0xAD53 a que distancia esta, byte alto
+C 0xAD56 por dieciseis
+C 0xAD59 multiplica HL por BC; resultado en BC:DE
+C 0xAD5E el rumbo del jugador, en vueltas de 256
+C 0xAD61 su rumbo
+C 0xAD66 1.000, la velocidad del misil
+C 0xAD69 su velocidad, byte bajo
+C 0xAD6C su velocidad, byte alto
+C 0xAD6F viene o se va
+L 0xAD77 tiempo_al_blanco_2
+C 0xAD77 sin acarreo, para restar
+L 0xAD7A tiempo_al_blanco_3
+C 0xAD7E divide HL:DE entre BC; cociente en DE, resto en HL
+C 0xAD82 el tiempo hasta el blanco
+C 0xAD86 cabe en un byte
+C 0xAD88 demasiado lejos
+C 0xAD8A el tiempo hasta el blanco
+L 0xAD8E amplia_los_dibujos amplia tres tamanos de cada postura
+C 0xAD8E ocho caracteres
+C 0xAD97 64 bytes
+C 0xAD9C seis dibujos a doble tamano
+C 0xADAC 64 bytes
+C 0xADAF seis dibujos a doble tamano
+C 0xADC0 64 bytes
+C 0xADC3 seis dibujos a doble tamano
+L 0xADC6 escribe_los_puntos escribe los puntos en el panel
+C 0xADC6 la puntuacion
+C 0xADCA pasa DE a cinco cifras en texto
+C 0xADCD las cifras del numero en texto
+C 0xADD1 tras SC:
+C 0xADD4 cinco cifras
+C 0xADD6 escribe C letras de (IY) con las del MSX
+B 0xADD9 ===== ELEGIR NIVEL =====
+L 0xADD9 elige_el_nivel la pantalla del nivel
+C 0xADD9 sin sprites
+C 0xADDB la mira: linea
+C 0xADDE la mira: linea
+C 0xADDF 32 unidades por punto
+C 0xADE8 rellena un rectangulo: A, con que; C, ancho; D, alto en caracteres
+C 0xADF0 32 unidades por punto
+C 0xADF2 blanco sobre azul claro
+C 0xADF4 rellena un rectangulo: A, con que; C, ancho; D, alto en caracteres
+C 0xADF7 dibuja tantos aviones como hay que derribar
+C 0xAE01 un recuadro amarillo
+C 0xAE03 rellena un rectangulo: A, con que; C, ancho; D, alto en caracteres
+C 0xAE06 y dentro, blanco sobre azul
+C 0xAE0F rellena un rectangulo: A, con que; C, ancho; D, alto en caracteres
+C 0xAE1B rellena un rectangulo: A, con que; C, ancho; D, alto en caracteres
+C 0xAE1E se empieza con los misiles
+C 0xAE20 el arma elegida: 0, canon; 1, misiles
+C 0xAE2A LEVEL
+C 0xAE2C escribe C letras de (IY) con las del MSX
+C 0xAE2F lo que aguanta
+L 0xAE31 espera_en_el_nivel
+C 0xAE32 el nivel, menos uno
+C 0xAE37 en pantalla se cuenta desde uno
+C 0xAE38 pasa HL a dos cifras en texto
+C 0xAE3B las cifras del numero, desde las decenas
+C 0xAE44 escribe C letras de (IY) con las del MSX
+C 0xAE4A el numero al azar
+L 0xAE4D espera_en_el_nivel_2
+C 0xAE4D los cursores
+C 0xAE62 se ha movido el mando
+C 0xAE68 el piloto automatico; FFh, la demostracion
+C 0xAE6B ya estaba puesto el piloto automatico
+C 0xAE6D la puntuacion
+C 0xAE74 con dos MSX no hay demostracion
+C 0xAE7A 0, un solo MSX; 1 o 2, que jugador es este
+C 0xAE7D un solo MSX
+C 0xAE81 nadie juega: la demostracion
+C 0xAE83 el piloto automatico; FFh, la demostracion
+L 0xAE87 mueve_el_nivel
+C 0xAE87 arriba
+C 0xAE8C abajo
+C 0xAE91 0, un solo MSX; 1 o 2, que jugador es este
+C 0xAE94 un solo MSX
+C 0xAE97 el nivel, menos uno
+C 0xAE9B del 1 al 10
+C 0xAEA0 empieza en 9
+L 0xAEA2 nivel_nuevo
+C 0xAEA2 el nivel, menos uno
+C 0xAEA5 la pantalla del nivel
+L 0xAEA8 sube_el_nivel
+C 0xAEA8 0, un solo MSX; 1 o 2, que jugador es este
+C 0xAEAB un solo MSX
+C 0xAEAF el nivel, menos uno
+C 0xAEB3 del 10 al 1
+L 0xAEBD amplia_los_grandes amplia los dibujos grandes
+C 0xAEC0 los dibujos grandes del enemigo cercano
+C 0xAEC3 amplia un dibujo grande seis veces
+C 0xAEC9 los dibujos grandes, segunda postura
+C 0xAECC amplia un dibujo grande seis veces
+C 0xAED2 los dibujos grandes, tercera postura
+C 0xAED5 amplia un dibujo grande seis veces
+L 0xAED8 amplia_un_grande amplia un dibujo grande seis veces
+C 0xAED8 256 bytes
+C 0xAEDB 256 bytes
+C 0xAEE0 gira los cuatro cuartos
+C 0xAEE3 gira los cuatro cuartos
+C 0xAEE6 gira los cuatro cuartos
+C 0xAEE9 gira los cuatro cuartos
+C 0xAEEC gira los cuatro cuartos
+C 0xAEEF gira los cuatro cuartos
+L 0xAEF3 gira_el_grande gira los cuatro cuartos
+C 0xAEF3 el segundo cuarto de la primera mitad
+C 0xAEF9 el cuarto
+C 0xAF0E la postura siguiente, 128 bytes mas alla
+L 0xAF11 gira_un_cuarto
+C 0xAF14 amplia un caracter y lo gira en los cuatro cuartos
+L 0xAF19 escribe_ampliado escribe C letras ampliadas e inclinadas
+C 0xAF19 donde se dibuja la letra ampliada, Y
+C 0xAF1C cuanto se amplia la letra
+C 0xAF1F por 8
+C 0xAF22 el salto hasta la letra siguiente
+L 0xAF25 escribe_ampliado_2
+C 0xAF2F por 8
+C 0xAF32 las letras de la BIOS
+C 0xAF3A donde se dibuja la letra ampliada, X
+C 0xAF3E amplia una letra
+C 0xAF41 donde se dibuja la letra ampliada, Y
+C 0xAF44 el salto hasta la letra siguiente
+C 0xAF49 donde se dibuja la letra ampliada, Y
+L 0xAF53 amplia_una_letra amplia una letra
+C 0xAF53 ocho lineas
+C 0xAF55 donde se dibuja la letra ampliada, Y
+L 0xAF58 amplia_una_linea
+C 0xAF5A cuanto se amplia la letra
+L 0xAF5E amplia_una_linea_2
+C 0xAF62 ocho columnas
+L 0xAF65 amplia_un_punto
+C 0xAF68 una raya del tamano elegido
+C 0xAF6B cuanto se amplia la letra
+C 0xAF74 donde se dibuja la letra ampliada, X
+C 0xAF78 donde se dibuja la letra ampliada, X
+C 0xAF7D cuanto se inclina la letra
+L 0xAF8E punto_ampliado una raya del tamano elegido
+C 0xAF92 donde se dibuja la letra ampliada, X
+C 0xAF96 cuanto se amplia la letra
+L 0xAF9A punto_ampliado_2
+C 0xAF9D directo a la VRAM
+C 0xAFA3 una columna mas alla
+L 0xAFAA avion_de_perfil dibuja un avion de perfil, de ocho por tres caracteres
+C 0xAFAF ocho de ancho
+C 0xAFB1 y tres de alto
+C 0xAFB4 rellena un rectangulo: A, con que; C, ancho; D, alto en caracteres
+C 0xAFBF rellena un rectangulo: A, con que; C, ancho; D, alto en caracteres
+C 0xAFC4 ocho lineas: un caracter
+C 0xAFCC copia a la VRAM sin que moleste la interrupcion
+C 0xAFD8 copia a la VRAM sin que moleste la interrupcion
+C 0xAFE3 copia a la VRAM sin que moleste la interrupcion
+L 0xAFE6 aviones_del_nivel dibuja tantos aviones como hay que derribar
+C 0xAFE6 0, un solo MSX; 1 o 2, que jugador es este
+C 0xAFE9 con dos MSX no salen
+C 0xAFEE el nivel, menos uno
+C 0xAFF7 uno a la vez
+C 0xAFF9 dos, desde el nivel 2
+C 0xAFFF tres, desde el nivel 6
+L 0xB005 aviones_del_nivel_2
+L 0xB008 los_que_salen_de_entrada
+C 0xB00B estos, en negro
+C 0xB00F dibuja un avion de perfil, de ocho por tres caracteres
+C 0xB014 ocho caracteres a la derecha
+L 0xB01A los_que_esperan
+C 0xB01C y los demas, en blanco
+C 0xB020 dibuja un avion de perfil, de ocho por tres caracteres
+C 0xB025 ocho caracteres a la derecha
+C 0xB02B en la fila de abajo
+L 0xB02F escribe_el_modo MANUAL, SEMI-AUTO o AUTOPILOT
+C 0xB033 el piloto automatico; FFh, la demostracion
+C 0xB036 el automatico
+C 0xB03D el modo semiautomatico
+C 0xB040 el semiautomatico
+L 0xB048 escribe_el_modo_2
+C 0xB04D escribe C letras de (IY) con las del panel
+L 0xB050 pregunta_que_jugador ARE YOU PLAYER 1 OR PLAYER 2
+C 0xB053 28 letras
+C 0xB055 escribe C letras de (IY) con las del MSX
+L 0xB058 espera_un_1_o_un_2
+C 0xB058 la fila 0 del teclado
+C 0xB05D el 1
+C 0xB061 el 2
+L 0xB069 es_el_jugador_1
+C 0xB069 empieza en 1
+L 0xB06B jugador_elegido
+C 0xB06B 0, un solo MSX; 1 o 2, que jugador es este
+C 0xB06E dibuja la cabina entera
+B 0xB071 ===== EL SONIDO =====
+L 0xB071 atiende_las_voces avanza las tres voces
+C 0xB071 el compas de cada voz
+C 0xB074 cuantos compases dura cada paso del sonido
+C 0xB078 que efecto suena en cada voz; FFh, ninguno
+C 0xB07C la espera de cada voz
+C 0xB081 tres voces
+L 0xB083 atiende_una_voz
+C 0xB083 la espera de cada voz
+C 0xB084 quieta
+C 0xB088 que efecto suena en esta voz
+C 0xB08B callada
+C 0xB096 cuantos compases dura cada paso
+C 0xB09B lee el paso siguiente de la voz
+L 0xB09E espera_de_la_voz
+L 0xB09F voz_siguiente
+C 0xB0A9 cada seis interrupciones
+C 0xB0AB las interrupciones que faltan para atender el sonido
+L 0xB0AF calla_la_voz
+C 0xB0AF libre
+C 0xB0B1 que efecto suena en esta voz
+C 0xB0B5 su volumen
+C 0xB0B7 a cero
+L 0xB0BF pone_la_envolvente volumen, envolvente y tono de la voz C
+C 0xB0C4 el volumen de cada voz
+C 0xB0C8 el volumen de cada voz
+C 0xB0CA su volumen
+C 0xB0D3 el que toca
+C 0xB0D6 la forma de la envolvente
+C 0xB0DF el que toca
+C 0xB0E1 sin tono
+C 0xB0E6 el tono grueso de la voz C
+C 0xB0EF el que toca
+C 0xB0F2 y el periodo de la envolvente
+L 0xB0F8 envolvente_puesta
+L 0xB0FC paso_del_sonido lee el paso siguiente de la voz
+C 0xB102 por que paso va cada voz
+C 0xB106 por que paso va cada voz
+C 0xB107 por que paso va cada voz
+C 0xB10E el que toca
+C 0xB116 el que toca
+C 0xB11B el registro de su tono
+C 0xB125 el que toca
+C 0xB132 el primer paso lleva tambien la envolvente
+C 0xB133 volumen, envolvente y tono de la voz C
+L 0xB136 calla_todo calla las tres voces
+C 0xB139 que efecto suena en cada voz; FFh, ninguno
+C 0xB13D el efecto de la voz A
+C 0xB140 el efecto de la voz B
+C 0xB143 el efecto de la voz C
+C 0xB146 volumen cero
+C 0xB148 la voz A
+C 0xB14E la voz B
+C 0xB156 la voz C
+L 0xB15F calla_un_efecto calla el efecto A, si suena
+C 0xB15F las tres voces
+C 0xB161 que efecto suena en cada voz; FFh, ninguno
+L 0xB164 calla_un_efecto_2
+C 0xB164 que efecto suena en cada voz; FFh, ninguno
+L 0xB16C calla_un_efecto_3
+C 0xB173 libre
+L 0xB17B suena hace sonar el efecto A, de 0 a 4
+C 0xB182 el pitido va por su voz
+L 0xB18B suena_el_pitido
+L 0xB18E suena_2
+C 0xB18E suena otro mas importante
+C 0xB196 que efecto suena en cada voz; FFh, ninguno
+C 0xB19A que efecto suena en cada voz; FFh, ninguno
+C 0xB19B el compas de cada voz
+C 0xB19F empieza en el compas cero
+C 0xB1A1 el compas de cada voz
+C 0xB1A9 el que toca
+C 0xB1AB cuantos compases dura cada paso del sonido
+C 0xB1AF cuantos compases dura cada paso del sonido
+C 0xB1B0 la espera de cada voz
+C 0xB1B4 sin espera
+C 0xB1B6 la espera de cada voz
+C 0xB1BA el que toca
+C 0xB1BC el volumen de cada voz
+C 0xB1C0 el volumen de cada voz
+C 0xB1C4 el que toca
+C 0xB1C6 por que paso empieza
+C 0xB1C7 por que paso va cada voz
+C 0xB1CB por que paso va cada voz
+L 0xB1CD suena_3
+C 0xB1CD todo como estaba
+L 0xB1D5 prepara_el_sonido prepara el PSG y otra vez el gancho
+C 0xB1D8 calla las tres voces
+C 0xB1E8 un JP
+C 0xB1ED empieza en 4
+C 0xB1EF las interrupciones que faltan para atender el sonido
+C 0xB1F7 los puertos no se tocan
+C 0xB1F9 tono en A y B, ruido en las tres
+C 0xB1FC que voces suenan, y cual lleva ruido
+C 0xB203 el periodo de la envolvente, parte fina
+C 0xB20A periodo de la envolvente
+C 0xB211 forma de la envolvente
+C 0xB218 el periodo del ruido
+L 0xB21E cabe_en_la_voz_a
+C 0xB21E que efecto suena en cada voz; FFh, ninguno
+C 0xB221 que efecto suena en cada voz; FFh, ninguno
+L 0xB226 si_cabe_en_la_a
+L 0xB229 no_cabe_en_la_a
+L 0xB22D cabe_en_la_voz_b
+C 0xB22D que efecto suena en la segunda voz
+C 0xB230 que efecto suena en la segunda voz
+L 0xB235 si_cabe_en_la_b
+L 0xB238 no_cabe_en_la_b
